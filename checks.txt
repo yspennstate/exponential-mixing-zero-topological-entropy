@@ -1,0 +1,5 @@
+eight chunks: corrections 1198821 -2990448 1987048 in units of 16^-8; factorial moments 1/2 7/32
+binomial models 99 moment identities 657
+five cells: independent selections 560 dependent 464
+overlap graphs 20 reachable end pairs 891 each joined by one path
+ALL CHECKS PASSED

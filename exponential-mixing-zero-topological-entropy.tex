@@ -1,0 +1,1770 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,longtable,tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exponential Mixing at Zero Topological Entropy},pdfauthor={Joshua Paik and Yitzchak Shmalo}}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.025}\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\pagestyle{plain}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\htop}{h_{\mathrm{top}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\dd}{\overline d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\arlink}[2]{\href{https://arxiv.org/abs/#1}{arXiv:#1#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\providecommand{\theHmain}{main.\arabic{main}}
+
+\newcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\figs}[2]{Figures~\ref{fig:#1} and~\ref{fig:#2}}
+\newcommand{\proofat}[1]{\noindent\emph{Proof.} See \hyperref[#1]{Appendix~\ref*{#1}}.\par}
+\newcommand{\spot}[1]{\phantomsection\label{#1}}
+\definecolor{ink}{RGB}{27,77,115}
+\definecolor{rust}{RGB}{160,66,26}
+\definecolor{greenink}{RGB}{0,99,88}
+\tikzset{dgr/.style={x=1cm,y=1cm,line cap=round,line join=round,>=Stealth,font=\small},
+ lineA/.style={ink,line width=1.1pt},lineB/.style={rust,densely dashed,line width=1.1pt},
+ tint/.style={fill=ink!12,draw=ink,thick},tintB/.style={fill=rust!15,draw=rust,thick}}
+\newcommand{\panel}[3]{\begin{minipage}[t]{.481\linewidth}\centering\vspace{0pt}%
+\begin{tikzpicture}[dgr]#3\end{tikzpicture}\par
+\caption{\small #2}\label{fig:#1}\end{minipage}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exponential Mixing at Zero Topological Entropy\par}
+\vspace{8pt}
+{\large Joshua Paik and Yitzchak Shmalo\footnote{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}\par}
+\vspace{3pt}December 2026
+\end{center}
+\begin{abstract}
+A smooth diffeomorphism of the three-sphere can have zero topological entropy, no periodic points and exactly two ergodic probabilities, one exponentially mixing at every order. We classify the possible Lyapunov spectra and obtain matching bounds on word counts and the largest word probability in the symbolic construction. For a smooth flow, exponential mixing of a nonatomic flow-invariant probability forces positive entropy. For each admissible spectrum the supremum of rates is the H\"older exponent times the smaller magnitude of the two extreme exponents. One diffeomorphism realizes every strictly smaller rate. We compare the mass of an orbit ball at any exponential precision with the mass of an ordinary ball at the same scale, including in the presence of zero exponents.
+\end{abstract}
+\section{What does exponential mixing force?}\label{intro}
+Somewhere on the three-sphere there is a Cantor set, and a smooth diffeomorphism of the sphere that permutes its points. Cut the Cantor set in two and record which piece the orbit visits. Any hundred records, at any hundred distinct times, are independent tosses of a fair coin. Yet the whole past almost surely determines the next toss. Only one invariant probability lives on this Cantor set, and it is exponentially mixing at every order. Elsewhere there is one invariant circle, which turns by an irrational angle. Every orbit on the sphere, wherever it starts, spends all but a vanishing fraction of its time near the Cantor set or near the circle. There is no periodic point and no horseshoe. Neither the circle nor the Cantor set carries any entropy, so there is none on the sphere at all.
+
+Exponential mixing says that two observations separated by a time $n$ are independent up to an error exponentially small in $n$. Positive entropy says that an orbit never stops producing new information. One may expect the first to force the second, and for smooth measures it does. Dolgopyat, Kanigowski and Rodriguez Hertz proved that a smooth exponentially mixing measure is Bernoulli. They ask \cite[Question 1.4]{DK} what remains for an arbitrary invariant law without atoms. Must there be positive topological entropy, positive metric entropy, the K property or Bernoullicity? The diffeomorphism above answers all four questions negatively. The variational principle \cite[Chapter 8]{Wal} gives the entropy assertions, and a nontrivial K system or Bernoulli shift has positive entropy. The mixing probability here is singular.
+
+On every closed manifold of dimension at least three, and for every Lyapunov spectrum that passes three necessary conditions, we build a diffeomorphism of zero topological entropy with an exponentially mixing probability. We find the best rate of mixing that such a probability can have. A flow cannot do the same. If a nonatomic probability is invariant under a smooth flow at every time and is exponentially mixing, its entropy is positive.
+
+Paik and Shmalo \cite{PS} constructed an exponentially mixing probability of zero entropy on a hyperbolic torus. That torus still has positive topological entropy. Their construction used exact independence of separated blocks of symbols. To control the whole manifold we need two further facts. Every allowed long word has to carry the same limiting frequencies, and the smooth map outside the coded set must contribute no entropy. The second point can be seen in a flow box. \phantomsection\label{nt:height}With $t$ denoting the height and $K$ the coded Cantor set in a cross-section, we arrange
+\begin{equation}\label{rise}
+ t(Tx)>t(x)\quad\text{off }K\times\{0\},\qquad T(u,0)=(P(u),0)\quad(u\in K).
+\end{equation}
+\phantomsection\label{nt:horizontal}Here $P$ realizes the shift. As long as an orbit stays in the tube its height never decreases. The behavior at the two ends of the tube determines the remaining ergodic probabilities.
+\subsection{The class of maps and the mixing norm}\label{defs}
+\leavevmode\phantomsection\label{nt:conventions}All manifolds are smooth, closed and connected, with a fixed Riemannian distance. Logarithms are natural unless a base is indicated. For $0<\alpha\le1$ put $\|f\|_\alpha=\|f\|_\infty+[f]_\alpha$, with $[f]_\alpha=\sup_{x\ne y}|f(x)-f(y)|/d(x,y)^\alpha$.
+\begin{defn}\label{mixdef}
+For a map $T$ preserving $\nu$, the exponential mixing estimate of order $q\ge2$ is
+\begin{equation}\label{em}
+ \left|\int\prod_{j=1}^q f_j\circ T^{n_j}\,d\nu-\prod_{j=1}^q\int f_j\,d\nu\right|
+ \le C_\alpha e^{-c_\alpha L}\prod_{j=1}^q\|f_j\|_\alpha,\qquad
+ L=\min_{i\ne j}|n_i-n_j|.
+\end{equation}
+The times are distinct integers, nonnegative for noninvertible maps. The tests can be complex. \phantomsection\label{nt:uniform}Uniformity in the order means that the same positive constants work for all $q$ with this sum norm.
+\end{defn}
+\begin{main}[Realization]\label{classification}
+Let $M$ have positive dimension $d$ and let $\Lambda$ be a multiset of $d$ real numbers. There is a $C^\infty$ diffeomorphism $T$ of $M$ with $\htop(T)=0$ carrying a nonatomic probability $\nu$ satisfying \eqref{em} uniformly in the order for every $\alpha$, with Lyapunov spectrum $\Lambda$, if and only if
+\begin{equation}\label{signs}
+ \min\Lambda<0,\qquad 0\in\Lambda,\qquad \max\Lambda>0.
+\end{equation}
+One can take $T$ isotopic to the identity. The support of $\nu$ is a uniquely ergodic minimal Cantor set of upper box dimension zero. Every point of it has the prescribed spectrum. \phantomsection\label{nt:koopman}The mean-zero Koopman operator has countably infinite Lebesgue multiplicity.
+
+One can prescribe exactly two ergodic probabilities, with the second a point mass at the sole periodic point. \phantomsection\label{nt:euler}One can instead exclude periodic points everywhere precisely when $\chi(M)=0$. In that case three ergodic probabilities suffice, and two suffice on every smooth circle bundle. At least two are necessary if $\chi(M)\ne0$ or $\sum_{\lambda\in\Lambda}\lambda\ne0$. \phantomsection\label{nt:regularity}The necessity statements hold for $C^{1+\gamma}$ diffeomorphisms, $\gamma>0$, with two-point mixing at one exponent.
+\end{main}
+\proofat{geometry}
+\begin{cor}\label{minimum}
+The least dimension is three for diffeomorphisms and two for smooth self-maps. Every closed surface admits an example with two ergodic probabilities. On the torus and Klein bottle it can have no periodic points. Every closed three-manifold admits a periodic-point-free example. On each three-dimensional lens space, including $S^3$, a three-law example can be chosen whose nonwandering and chain recurrent sets are precisely the union of the three minimal supports.
+\end{cor}
+\noindent\emph{Proof.} See Appendices~\ref{app:lens} and~\ref{app:surface}. \phantomsection\label{nt:ftwo}The Euler characteristic of a closed odd-dimensional manifold vanishes by Poincar\'e duality over $\mathbb F_2$.
+\smallskip
+
+The rank and entropy restrictions for flows come from a different argument. Table~\ref{routes} locates the proofs. The \hyperref[notations]{table of notation} follows the last proof.
+
+\subsection{Entropy in the presence of a continuous time parameter}\label{dim}
+\leavevmode\phantomsection\label{nt:diffeo}Let $F$ be a $C^{1+\gamma}$ diffeomorphism with $0<\gamma\le1$ and let $\mu$ be an ergodic invariant probability. \phantomsection\label{nt:entropy}Write $h=h_\mu(F)$. \phantomsection\label{nt:localdim}The almost sure upper and lower local dimensions $\ol D,\ul D$ are the limsup and liminf of $\log\mu(B(z,r))/\log r$ as $r\downarrow0$. They are invariant by bi-Lipschitz comparison and hence constant almost everywhere. \phantomsection\label{nt:mesh}They lie in $[0,d]$ by Lemma~\ref{le:scaling}, or by counting a mesh of $O(2^{jd})$ cells of diameter $<2^{-j}$ and summing the masses of cells lighter than $2^{-j(d+\epsilon)}$.
+
+\begin{main}[Mixing rate and dimension]\label{rigidity}
+Suppose \eqref{em} holds for $q=2$ with rate $\kappa$ and exponent $\alpha$. Then
+\begin{equation}\label{dimineq}
+ h\ \ge\ \frac{\kappa\,\ol D}{2\alpha+\ol D/2}.
+\end{equation}
+For a bound assumed only along an unbounded sequence of time differences, the conclusion holds with $\ul D$. Under the full estimate at zero entropy a set of full measure has packing dimension zero. \phantomsection\label{nt:extremes}For a nonatomic law with the full bound, the extreme exponents $\lambda_+,-\lambda_-$ satisfy $\kappa\le\alpha\min(\lambda_+,\lambda_-)$.
+\end{main}
+\proofat{sec:implication}
+\begin{cor}[Commuting directions]\label{flow}
+Suppose $\mu$ is nonatomic and satisfies the full two-point estimate. If a jointly $C^1$ action $S_t$ of $\R^k$ preserves $\mu$, commutes with $F$ and has rank $k$ almost everywhere, then
+\begin{equation}\label{symmetry}
+ \ul D\ \ge\ k+h\big(\lambda_+^{-1}+\lambda_-^{-1}\big).
+\end{equation}
+\phantomsection\label{nt:inverse}In particular for a flow with $F=S_1$ and $\mu$ invariant at every time,
+\[
+ h\ \ge\ \frac{\kappa(1+hL_*)}{2\alpha+(1+hL_*)/2}
+ \ >\ \frac{\kappa}{2\alpha+1/2},\qquad L_*=\lambda_+^{-1}+\lambda_-^{-1}.
+\]
+\end{cor}
+\noindent\emph{Proof.} See \hyperref[pr:flow]{Appendix E, p.~\pageref*{pr:flow}}.
+
+For Lipschitz observables the last lower bound is $2\kappa/5$. The estimate uses invariance at every time to fit disjoint translates of one ball inside a larger orbit ball. A singular law invariant only at time one need not admit this argument. Theorems~\ref{classification} and~\ref{rigidity} and Corollary~\ref{flow} address Problems 1, 3 and 4 in \cite{PS}. The optimal subexponential correction asked for in Problem 2 is a different issue. Nor do the examples establish the general implication from two-point to multiple exponential mixing in \cite[Question 1.5]{DK}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Dependencies of the main conclusions. Each proof reference links to its argument.}\label{routes}
+\begin{tabular}{@{}p{.28\linewidth}p{.46\linewidth}p{.18\linewidth}@{}}
+\toprule Conclusion&Essential input&Proof\\\midrule
+Independent windows&Finite marginals and uniform frequencies&\ref{sym}\\
+Sharp word counts&Overlapping linear maps on binary strings&\ref{sharp-word}\\
+Uniform mixing&Window independence and the sum norm&\ref{stat}\\
+Three-sphere example&Planar rectangles and a single passage&\ref{geometry}, \ref{app:two}\\
+Spectrum and topology&Katok, Lefschetz and the flow box&\ref{geometry}\\
+Orbit probabilities&Two time directions and unstable conditionals&\ref{app:mass}\\
+Flow bound&Orbit probabilities and random signs&\ref{sec:implication}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Independent words and the best exponential rate}\label{ind}
+\leavevmode\phantomsection\label{nt:shift}Let $\sigma$ be the left shift on $\{0,1\}^{\Z}$. \phantomsection\label{nt:wordcount}For a stationary law $Y$, let $p_Y(n)$ count its positive-probability words of length $n$. \phantomsection\label{nt:supportentropy}Write $h(Y)=\lim_n n^{-1}\log p_Y(n)$, with natural logarithms. Submultiplicativity gives the limit. This is topological entropy on the closed support, since cylinders specify finite orbit segments to any fixed accuracy by adding a fixed number of letters at the ends.
+
+
+\leavevmode\phantomsection\label{nt:gapword}The gap between disjoint integer intervals is the number of omitted sites between them. \phantomsection\label{nt:window}Use $A=4096$ unless otherwise specified. Say that a law has the window property for $(b_q)_{q\ge2}$ if
+\begin{equation}\label{win}
+\begin{gathered}
+\text{the words on any $q$ intervals of lengths $\le m$ are jointly independent}\\
+\text{whenever every gap is at least }\max\{Am,b_q\}.
+\end{gathered}
+\end{equation}
+This definition covers unequal lengths.
+
+\begin{main}[Independent windows]\label{windows}
+For every nonnegative sequence $b_q\to\infty$ and every fixed integer $Q\ge4$, there is a stationary binary law $X$ satisfying \eqref{win} and having independent fair bits on every set of at most $Q$ distinct sites. Its support $\Sigma$ is a minimal, uniquely ergodic Cantor subshift of topological entropy zero. For this assertion we may also require the stronger thresholds $\min(b_q,\sqrt q)$. Conversely, divergence of $b_q$ is necessary for a nonconstant zero-entropy process, for any fixed finite $A$.
+\end{main}
+
+
+\proofat{sym}
+A bounded threshold along an unbounded sequence of orders would give independent letters at a fixed spacing on arbitrarily long arithmetic progressions. Their entropy divided by the enclosing length is positive. Flaminio \cite{Fl} obtained zero-entropy mixing with each prescribed finite order of independence. The construction in \cite{PS} controls whole words. \phantomsection\label{nt:strict}Here \emph{strictly ergodic} means minimal and uniquely ergodic. For the converse here start with independent bits and repeatedly remove words. At each step we preserve all probabilities on short intervals and reduce the largest remaining error in a chosen word frequency. \figs{windows}{chunks} show which letters the observer can see.
+
+\begin{figure}[htbp]\centering
+\panel{windows}{Three observed words. The gap counts only the omitted sites.}{
+\draw[->](-.1,0)--(6.6,0);
+\foreach \i in {0,...,25} \draw[black!45](.25*\i,-.1)--++(0,.2);
+\foreach \x/\w in {0/1.25,2.75/.75,5.25/1.25}{\draw[tint](\x,.25) rectangle ++(\w,.46);}
+\draw[<->](0,1)--node[above]{$m$}(1.25,1);
+\draw[<->](1.25,.49)--node[above]{$d$}(2.75,.49);
+\node at (4.75,1.25) {$d\ge\max(Am,b_q)$};}
+\hfill\panel{chunks}{The buffers separate the chunks under the old law. A short test sees just two.}{
+\foreach \i in {0,1,2,3}{
+\draw[fill=black!6,black!50](1.62*\i,0)rectangle++(1.54,.68);
+\draw[tint](1.62*\i+.25,0)rectangle++(1.04,.68);}
+\draw[<->](.25,-.2)--node[below]{$u$}(1.29,-.2);
+\draw[<->](1.29,-.2)--node[below]{$2k{+}2$}(1.87,-.2);
+\draw[rust,line width=2.4pt](2.3,.95)--(4.3,.95) node[right,black]{test};
+\draw[lineB](2.3,.95)--(2.3,.5) (4.3,.95)--(4.3,.5);}
+\end{figure}
+
+
+\subsection{How many words must remain?}\label{words}
+Here $A$ may be any positive real number. The window rule uses the displayed threshold itself, without taking its minimum with $\sqrt q$.
+\phantomsection\label{nt:minentropy}For a stationary binary law $Y$ write
+\[
+ H_\infty(Y,r)=-\log\max_{|w|=r}Y([w]),\qquad
+ H(Y,r)=-\sum_{|w|=r}Y([w])\log Y([w]).
+\]
+These are the min-entropy and Shannon entropy of an $r$-word. Both are bounded above by $\log p_Y(r)$.
+
+\begin{main}[Optimal word complexity]\label{wordthm}
+Fix $A>0$, $\tau>0$, $b_q=q^{1/\tau}$ and an integer $Q\ge4$. Put
+\[
+ P=\frac{\log(A+1)}{\log(1+\tau)},\qquad f(r)=\frac{r}{(\log r)^P}.
+\]
+\phantomsection\label{nt:lowerconst}Every nonconstant stationary binary law satisfying \eqref{win} has
+$H_\infty(Y,r)\ge c_Y f(r)$ for $r\ge2$. \phantomsection\label{nt:comparable}A law $X$ with the strict ergodicity and fair $Q$-site marginals of Theorem~\ref{windows} and with \eqref{win} for the specified $A,b_q$
+can be chosen for these parameters so that
+\[
+ H_\infty(X,r)\asymp H(X,r)\asymp\log p_X(r)\asymp f(r).
+\]
+The comparison constants for $X$ may depend on $A,\tau,Q$.
+\end{main}
+
+
+\proofat{sharp-word}
+\phantomsection\label{nt:simeq}For the lower bound pack $q\simeq(Am)^\tau$ separated $m$-words into one word of length about $(1+A)mq$. The information per site drops by at most the factor $(1+A)^{-1}$ while the log length grows by a factor close to $1+\tau$. To match the lower bound, neighboring cells use some of the same random bits. Sampling each cell separately would pay twice for observations near a boundary. \figs{fraction}{exponent} show the two quantities that determine the exponent.
+
+
+\begin{figure}[htbp]\centering
+\panel{fraction}{Visible fraction in a span of length $F$ meeting two or more windows, here $A=2$. The maximum is $2/(A+2)$.}{
+\draw[->](0,0)--(5.48,0)node[right]{$d/F$};
+\draw[->](0,0)--(0,2.25)node[left]{$w/F$};
+\draw[lineA](0,.683)--(5.4,1.367)node[above,black,pos=.80]{$(1+d/F)/3$};
+\draw[lineB](0,2.05)--(5.4,0);
+\draw[dotted](2.7,0)node[below]{$1/2$}--(2.7,1.025)--(0,1.025)node[left]{$1/2$};
+\fill(2.7,1.025)circle(1.5pt);
+\node[below]at(5.4,0){$1$};}
+\hfill\panel{exponent}{The exact power $P$ for $b_q=\sqrt q$. At $A=2$ the growth is $r/\log r$ up to constants.}{
+\draw[->](0,0)--(5.9,0)node[right]{$A$};\draw[->](0,0)--(0,2.35)node[left]{$P$};
+\draw[lineA,domain=0:8,samples=70]plot ({.68*\x},{ln(1+\x)/ln(3)});
+\foreach \x/\y in {2/1,8/2}{
+\draw[densely dotted](0,\y)node[left]{$\y$}--(.68*\x,\y)--(.68*\x,0)node[below]{$\x$};
+\fill[ink](.68*\x,\y)circle(1.7pt);}
+\node at (3.5,.68){$\log_3(1+A)$};}
+\end{figure}
+
+
+
+\subsection{The smooth realization at a prescribed rate}\label{ratefront}
+\leavevmode\phantomsection\label{nt:minrate}Let $\lambda_+=\max\Lambda$, $\lambda_-=-\min\Lambda$, and $\lambda=\min(\lambda_+,\lambda_-)$. \phantomsection\label{nt:coding}A coding $\pi:\Sigma\to M$ means a continuous map with $T\pi=\pi\sigma$ and $\nu=\pi_*X$. Our coding satisfies
+\begin{equation}\label{coding}
+ x_{[-r,r]}=y_{[-r,r]}\quad\Longrightarrow\quad
+ d(\pi x,\pi y)\le C e^{-\lambda r}\qquad(r\ge0).
+\end{equation}
+\begin{main}[Sharp supremum of rates]\label{sharp-rate}
+Fix a spectrum satisfying \eqref{signs}. For any $0<\alpha\le1$ the supremum of two-point exponential rates among the realizations of Theorem~\ref{classification} is $\alpha\lambda$. A single realization satisfies \eqref{em} for every $\alpha$ and every $0<c_\alpha<\alpha\lambda$, with a constant depending on the rate and $\alpha$ but independent of the order. The choices concerning the other ergodic probabilities in Theorem~\ref{classification} remain available.
+\end{main}
+\noindent\emph{Proof.} See \hyperref[pr:sharp]{Appendix B, p.~\pageref*{pr:sharp}}, using Appendices~\ref{diagonal} and~\ref{sec:implication}.
+
+
+On $S^3$ take $\Lambda=(2,-1,0)$. Two ergodic laws are necessary and sufficient. For Lipschitz tests every rate below one works for the same map and no rate larger than one is possible. The endpoint with a constant prefactor is a separate question.
+
+The sharp supremum uses a gap coefficient decreasing to zero. A fixed positive coefficient gives a different choice of support, with a precise estimate of its size.
+\begin{cor}[Size of the support]\label{gauge}
+For every $P>0$ there are realizations of Theorem~\ref{classification} such that, with $K=\supp\nu$ and $N(K,r)$ the least number of open $r$-balls covering it,
+\[
+ \log N(K,r)\asymp -\log\sup_y\nu(B(y,r))\asymp
+ g_P(r):=\frac{\log(1/r)}{(\log\log(1/r))^P}\qquad(r\downarrow0).
+\]
+Thus for each fixed spectrum there are uncountably many supports, pairwise inequivalent under bi-H\"older maps.
+\end{cor}
+\noindent\emph{Proof.} Choose $\tau=2$, $A=3^P-1$ and see \hyperref[pr:gauge]{Appendix B, p.~\pageref*{pr:gauge}}.
+
+\subsection{The statistics of a smooth observable}\label{statfront}
+The simplest observable records which of two disjoint compact sets contains the current point. Its joint law at any prescribed number of distinct times can be that of fair independent signs. The set of words still has entropy zero. \figs{walk}{shells} illustrate the moment comparison and the scales in the mixing estimate.
+\begin{prop}[Fluctuations]\label{clt}
+For the examples of Theorem~\ref{classification} and every centered real H\"older function $f$ on $M$, the linearly interpolated partial sums divided by $\sqrt n$ converge in distribution in $C[0,1]$ to $\sigma_f$ times standard Brownian motion, where
+\[
+ \sigma_f^2=\int f^2\,d\nu+2\sum_{j\ge1}\int f(f\circ T^j)\,d\nu.
+\]
+Zero variance is allowed. For the smooth embeddings below, a smooth test can have variance one and match the moments of fair independent signs through any prespecified finite order $Q$ at every sample size.
+\end{prop}
+
+
+\noindent\emph{Proof.} See \hyperref[pr:clt]{Appendix B, p.~\pageref*{pr:clt}}.
+
+
+\begin{figure}[htbp]\centering
+\panel{walk}{Counts out of sixteen for four signed steps. The same law holds at any four distinct times, since $Q\ge4$.}{
+\draw[->](0,0)--(6.45,0);
+\foreach \x/\y/\l in {1/1/-4,2/4/-2,3/6/0,4/4/2,5/1/4}{
+\draw[tint](1.15*\x-.45,0)rectangle++(.72,.28*\y);
+\node[above] at (1.15*\x-.09,.28*\y){$\y$};\node[below]at(1.15*\x-.09,0){$\l$};}}
+\hfill\panel{shells}{For centers at distance $L$, the gap is $L-r_i-r_j-1$. Keeping the two radii separate improves the rate.}{
+\draw[->](0,.8)--(6.6,.8);
+\foreach \x/\a/\b in {1.3/1.05/i,4.9/1.5/j}{
+\draw[tint](\x-\a,.5)rectangle++(2*\a,.6);
+\draw[fill=ink!40](\x-.45,.5)rectangle++(.9,.6);
+\draw[<->](\x,1.38)--node[above]{$r_{\b}$}(\x+\a,1.38);
+\fill(\x,.8)circle(1.7pt)node[below=9pt]{$n_{\b}$};}
+\draw[<->](1.3,-.23)--node[below]{$L$}(4.9,-.23);}
+\end{figure}
+
+
+\section{A model on the three-sphere}\label{model}
+\leavevmode\phantomsection\label{nt:sphere}Think of $S^3$ as the unit vectors in $\mathbb C^2$. The Hopf projection sends each vector to the complex line it spans. Each fiber is a circle and the space of lines is a sphere. \phantomsection\label{nt:affine}In an affine coordinate on that sphere use the flow $z\mapsto z+t$. At infinity, $w=1/z$ solves $\dot w=-w^2$. Both ends of every nonconstant orbit tend to infinity. Lift the field horizontally and add unit rotation in the fibers. The only periodic trajectory is the fiber over infinity. Every other trajectory approaches this fiber in both directions of time. \figs{base}{slab} show where the other probability enters.
+
+
+\begin{figure}[htbp]\centering
+\panel{base}{Translation on the punctured base sphere. Both ends of each horizontal line converge to the same missing point.}{
+\foreach \i in {0,.6,1.2,1.8}{
+\draw[lineA,->](.2,\i)--(2.5,\i);
+\draw[lineA,->](2.5,\i)--(5.3,\i);}
+\draw[rust,very thick](1.5,.28)--(1.5,1.54);
+\node[below]at(2.7,-.13){$z\mapsto z+t$};
+\node at (-.14,.9){$\infty$};\node at(5.72,.9){$\infty$};}
+\hfill\panel{slab}{The arrows show the height motion. Only points in $K$ at height zero can move horizontally without rising.}{
+\draw[black!60](.2,0)rectangle(6.1,2.2);
+\foreach \x in {.6,1.8,2.45,3.6,4.8,5.75}{\draw[lineA,->](\x,.19)--(\x,2.02);}
+\draw[densely dashed](.2,1.1)--(6.1,1.1)node[right]{$0$};
+\foreach \x in {1.06,1.24,1.39,2.89,3,3.22,4.05,4.2,4.32}{\fill[rust](\x,1.1)circle(1.9pt);}
+\draw[->,thick](1.39,1.15)to[bend left=27]node[above]{$P$}(2.89,1.15);
+\node at(4.2,.65){$K$};}
+\end{figure}
+
+
+Pick a disk transverse to this flow which no orbit meets twice. In its middle slice put the coded set and multiply the field by a smooth nonnegative function vanishing just on that set. There the time map is the identity to first order. Now make a horizontal change which on the coded set acts as the shift. Equation~\eqref{rise} leaves only two possibilities for a recurrent point. It belongs either to the coded set or to the circle over infinity.
+
+\spot{modelgraph}A two-strip construction of unit width would require enough expansion to accommodate both strips. When the desired exponent is small, replace the two symbols by long allowed words. \phantomsection\label{nt:adjacency}Write $B$ for the adjacency matrix of overlaps of $m$-words. A path of $m$ steps is fixed by its end vertices, giving
+\[
+ \rho(B)^m\le p_X(m)=e^{o(m)}.
+\]
+Thus $\rho(B)<e^\lambda$ for large $m$. Positive widths and heights for the rectangles now exist by summing convergent matrix series. The matrix determines where to put the strips. Only the original subshift is allowed to remain at height zero. See Figures~\ref{fig:graph} and~\ref{fig:strips}.
+
+
+\begin{figure}[htbp]\centering
+\panel{graph}{A path of three shifts from $010$ to $101$ is forced by the concatenation of the two end words.}{
+\foreach \i/\a/\b/\c in {0/0/1/0,1/1/0/1,2/0/1/0,3/1/0/1}{
+\draw[tint](.78*\i,1.8-.6*\i)rectangle++(2.34,.5);
+\foreach \x/\digit in {0/\a,1/\b,2/\c}{\node at (.78*\i+.78*\x+.39,2.05-.6*\i){$\digit$};}
+\node[left]at(-.2,2.05-.6*\i){$\i$};}
+\draw[lineB](2.34,-.1)--(2.34,2.4);}
+\hfill\panel{strips}{A vertical strip at $v$ is sent to a horizontal strip at $w$, with expansion $e^a$ and contraction $e^{-b}$.}{
+\draw(0,0)rectangle(2.2,2.2);\draw[tint](.45,0)rectangle(1.04,2.2);
+\draw(4,0)rectangle(6.2,2.2);\draw[tint](4,.9)rectangle(6.2,1.45);
+\draw[lineA,->](2.45,1.1)--(3.75,1.1);
+\node[below]at(1.1,0){$v$};\node[below]at(5.1,0){$w$};
+\draw[<->](.45,2.38)--(1.04,2.38);}
+\end{figure}
+
+
+\leavevmode\phantomsection\label{nt:levelheight}For a different example on $S^3$, set $H=|z_1|^2$ and make the motion increase $H$ except on the Cantor set at height $1/2$ and on the two extreme circles. Then a level separates each pair of minimal sets even for small errors at every iterate. The same construction works on all three-dimensional lens spaces. \figs{level}{arc} compare this model with the construction of a single exceptional fiber on a circle bundle.
+
+
+\begin{figure}[htbp]\centering
+\panel{level}{The height model on a lens space. A regular level below or above $K$ prevents a chain from moving down across it.}{
+\draw[->](0,0)--(0,2.7)node[left]{$H$};
+\foreach \y/\l in {0/0,1.15/{1/2},2.3/1}{\draw(0,\y)node[left]{$\l$}--(5.65,\y);}
+\foreach \y in {0,2.3}{\draw[lineA,fill=ink!10](2.7,\y)ellipse(1.25 and .21);}
+\foreach \x in {1.9,2,2.2,2.28,3.1,3.19,3.3,3.5}{\fill[rust](\x,1.15)circle(1.6pt);}
+\draw[lineB](0,.58)--(5.6,.58)node[right,text=black]{$s$};
+\foreach \x in {.8,4.8}{\draw[->,thick](\x,.18)--(\x,2.05);}}
+\hfill\panel{arc}{Replacing a puncture by a missing segment. Critical points of the base function lie on the omitted segment.}{
+\foreach \r in {.17,.52,.88,1.22}{\draw[ink](1.25,1.25)circle(\r);}
+\fill(1.25,1.25)circle(1.4pt);
+\draw[->,thick](2.67,1.25)--(3.56,1.25);
+\foreach \a/\b in {.75/.17,.91/.52,1.07/.88,1.22/1.22}{\draw[ink](5,1.25)ellipse[x radius=\a cm,y radius=\b cm];}
+\draw[rust,very thick](4.38,1.25)--(5.62,1.25);
+\foreach \x in {4.48,4.75,5.23,5.48}{\fill(\x,1.25)circle(1.35pt);}}
+\end{figure}
+
+
+
+\section{The cost of observing an orbit}\label{precision}
+\leavevmode\phantomsection\label{nt:orbitball}For $p,q\ge0$ let $B_{[-p,q]}(z,r)$ consist of the points $w$ with $d(F^i w,F^iz)<r$ for $-p\le i\le q$. \phantomsection\label{nt:orbitmetric}Write $d_n(x,y)=\max_{0\le i\le n}d(F^ix,F^iy)$ and $B_n(x,r)=B_{[0,n]}(x,r)$. At exponential resolution the ordinary ball can itself cost order $n$ units of information.
+\begin{main}[Information relative to an ordinary ball]\label{th:mass}
+Let $F$ be $C^{1+\gamma}$ as in Section~\ref{dim} and let $\mu$ be any ergodic invariant probability. For almost every $z$ the following holds simultaneously for all sequences $p_n,q_n\ge0$ of integers with $p_n/n\to a_-$, $q_n/n\to a_+$ finite, and $r_n=e^{-sn+o(n)}$, $s>0$.
+\begin{equation}\label{eq:main}
+ \log\frac{\mu(B(z,r_n))}{\mu(B_{[-p_n,q_n]}(z,r_n))}
+     =(p_n+q_n)h+o(n).
+\end{equation}
+Either endpoint $F^{-p_n}z$ or $F^{q_n}z$ may replace $z$ in the numerator.
+\end{main}
+\proofat{app:mass}
+For example, the upper and lower limits of $-n^{-1}\log\mu(B_n(z,e^{-sn}))$ are $h+s\ol D$ and $h+s\ul D$. Ben Ovadia and Rodriguez Hertz \cite[Theorem 3.4]{BR} take the outer limit $s\downarrow0$. Dong and Qiao \cite[Theorems 1.1 and 1.2]{DQ} give a formula for hyperbolic measures and bounds in the general case. Equation~\eqref{eq:main} compares the actual probabilities, so no exact dimensionality assumption is needed.
+
+\subsection{Why a longer description does not cost extra entropy}
+Suppose the least positive exponent is $b$. Extend the description by $m$ steps with $m$ just above $sn/b$. Past and future covers at weak exponential precision supply at most $\exp((n+m)(h+\delta))$ descriptions for a typical segment. The count must allow for many descriptions of one path.
+
+As in Figures~\ref{fig:time} and~\ref{fig:leaf}, vary the endpoint in a local unstable ball of radius $r=e^{-sn}$. This changes the original path by $O(r)$ but produces many descriptions in the extra $m$ steps. If the dimension along unstable leaves is $a$, one path has at least $e^{mh}r^a$ descriptions up to small exponential errors. For separated paths sharing one description, their starting balls have total mass at most $r^a$ up to the same kind of error. Division cancels both costs,
+\[
+ e^{(n+m)h}\,\frac{r^a}{e^{mh}r^a}=e^{nh}.
+\]
+
+
+\begin{figure}[htbp]\centering
+\panel{time}{A description runs from the start $x$ through the endpoint $y$ and then for $m$ further steps. The observer is at $z$.}{
+\draw[lineA](0,1)--(4.1,1);\draw[lineB](4.1,1)--(6.35,1);
+\foreach \x/\s/\t in {0/x/{-p_n},1.65/z/0,4.1/y/q_n,6.35/{F^my}/{q_n+m}}{
+\fill(\x,1)circle(1.55pt)node[above]{$\s$};\node[below]at(\x,.87){$\t$};}
+\draw[<->](0,1.85)--node[above]{$n$}(4.1,1.85);
+\draw[<->](4.1,1.85)--node[above]{$m$}(6.35,1.85);}
+\hfill\panel{leaf}{An unstable interval contracts in backward time. Several nearby endpoints lead to distinct forward descriptions.}{
+\foreach \y in {-.85,-.4,0,.4,.85}{\draw[ink](0,1.17+.03*\y)..controls(3,1.17+.03*\y)and(4.7,1.17+.07*\y)..(6.25,1.17+1.24*\y);}
+\draw[rust,line width=1.5pt](3.9,.93)--(3.9,1.41);
+\draw[<->](3.62,.93)--(3.62,1.41);
+\node at (3.95,1.88){$B^u(y,r)$};
+\node[below]at(.3,1.1){start};\node[below]at(3.9,.87){end};}
+\end{figure}
+
+
+The argument for the opposite inequality restricts conditional probabilities on an unstable manifold at the start and transports them to the endpoint. Appendix~\ref{app:mass} makes the two comparisons with separate exceptional sets.
+
+\subsection{From information to a correlation bound}
+Lipschitz cutoffs on an $r$-net turn pairs of points at times $0,n$ into a matrix. The number of significant destinations per row is controlled in a weighted average by \eqref{eq:main}. Independent signs on the columns turn the correlation estimate into a bound on the sum of Euclidean row norms. This costs the square root of the number of destinations. At scale $r=e^{-sn}$ the two competing conditions for a contradiction are
+\[
+ s\ol D>h,\qquad 2\alpha s+h/2<\kappa.
+\]
+Eliminating $s$ gives \eqref{dimineq}. \figs{matrix}{wedge} show the two steps.
+
+
+\begin{figure}[htbp]\centering
+\panel{matrix}{Marked destinations in four rows. One random sign per column tests all rows at the same time.}{
+\draw[step=.49,black!35](0,0)grid(4.9,1.96);
+\foreach \i/\j in {0/3,1/0,2/1,3/2,4/3,5/1,6/2,7/2,8/0,9/3}{
+\fill[ink](.49*\i+.05,.49*\j+.05)rectangle++(.39,.39);}
+\foreach \i/\a in {0/+,1/-,2/-,3/+,4/+,5/-,6/+,7/-,8/+,9/-}{\node at(.49*\i+.245,2.22){$\a$};}
+\foreach \i/\a in {0/2,1/2,2/3,3/3}\node at(5.43,.49*\i+.245){$\a$};
+\node at(5.43,2.22){$m_i$};}
+\hfill\panel{wedge}{An admissible $s$ would give a contradiction. The two endpoints coincide at the lower bound on entropy.}{
+\draw[->](0,1)--(6.16,1)node[right]{$s$};
+\draw[lineA,->](1.44,1.42)--(5.95,1.42);\draw[lineB,<-](.2,.63)--(4.6,.63);
+\fill[ink!12](1.44,.78)rectangle(4.6,.96);
+\draw[dotted](1.44,.45)--(1.44,1.75)node[above]{$h/\ol D$};
+\draw[dotted](4.6,1.63)--(4.6,.43)node[below]{$(\kappa-h/2)/(2\alpha)$};}
+\end{figure}
+
+
+For a flow a ball of radius $e^{-n}$ moves along a regular orbit, and many disjoint images still fit inside one orbit ball of radius $e^{-\sigma n}$. Each has the original mass. \figs{grid}{bound} illustrate why this gives a stronger obstruction than the local dimension of a single flow line.
+
+
+\begin{figure}[htbp]\centering
+\panel{grid}{Translates preserve mass. In one time direction the number that fit grows as $e^{(1-\sigma)n}$ up to constants.}{
+\draw[tint,rounded corners=12pt](0,.36)rectangle(6.23,1.66);
+\draw[->](.1,1.01)--(6.65,1.01);
+\foreach \i in {0,...,9}{\draw[tintB](.4+.60*\i,1.01)circle(.23);}
+\draw[<->](.4,.18)--node[below]{$\asymp e^{-\sigma n}$}(5.8,.18);
+\draw[->](2.8,1.94)node[above]{$e^{-n}$}--(2.8,1.26);}
+\hfill\panel{bound}{The lower bound on $h/\kappa$ for $\alpha=1$ increases with dimension. The flow estimate starts at $D=1$.}{
+\draw[->](0,0)--(5.8,0)node[right]{$D$};\draw[->](0,0)--(0,2.5)node[left]{$h/\kappa$};
+\draw[lineA,domain=0:4,samples=60]plot({1.33*\x},{2.1*\x/(2+\x/2)});
+\foreach \x in {1,...,4}{\draw(1.33*\x,0)--++(0,-.09)node[below]{$\x$};}
+\draw[lineB](0,.84)node[left,black]{$2/5$}--(1.33,.84)--(1.33,0);
+\fill(1.33,.84)circle(1.6pt);\node at(4.1,.82){$2D/(4+D)$};}
+\end{figure}
+
+
+
+\section{Finite checks}\label{finite}
+The following computations use integers and rational numbers. They illustrate the finite steps where checking individual coordinates would miss a change in the joint law. They do not approximate the limiting measure.
+
+For eight chunks let the probability of a bad chunk be $1/16$. Delete counts above four and interpolate at $0,1,2$ as in Appendix~\ref{sym}. In units of $16^{-8}$ the corrections are
+\[
+ 1\,198\,821,\qquad -2\,990\,448,\qquad 1\,987\,048.
+\]
+The first two falling factorial moments remain $1/2$ and $7/32$. This small example is checked directly, outside the sufficient small-probability range for the general estimate. \figs{tail}{cap} compare this correction with the sliding restriction used for exact complexity.
+
+
+\begin{figure}[htbp]\centering
+\panel{tail}{Signed changes at counts $0,1,2$ in millions of units of $16^{-8}$. The negative middle correction preserves the mean.}{
+\draw[->](0,1.45)--(5.9,1.45)node[right]{$j$};
+\foreach \x/\v/\sign/\l in {0/1.199/above/1.20,1/-2.99/below/{-2.99},2/1.987/above/1.99}{
+\draw[tint](1+1.8*\x-.34,1.45)rectangle++(.68,.4*\v);
+\node[\sign]at(1+1.8*\x,1.45+.4*\v){$\l$};}
+\node[below]at(1,1.45){$0$};\node[above]at(2.8,1.45){$1$};\node[below]at(4.6,1.45){$2$};}
+\hfill\panel{cap}{With $R=5$ and $t=2$, the first marked run is allowed. The lower run would contain three ones and has probability zero.}{
+\foreach \j in {0,1}{\foreach \i in {0,...,9}{\draw[black!45](.56*\i,1.18*\j+.26) rectangle++(.56,.56);}}
+\foreach \i in {0,2,5,8}\fill[ink](.56*\i+.28,1.72)circle(.135);
+\foreach \i in {0,2,4,5,8}\fill[rust](.56*\i+.28,.54)circle(.135);
+\draw[lineA](.02,2.18)--(2.78,2.18);
+\draw[lineB](.56,.08)--(3.36,.08);
+\node[right]at(5.6,1.72){$2$};\node[right]at(5.6,.54){$3$};}
+\end{figure}
+
+
+\leavevmode\phantomsection\label{nt:finitebits}For a separate linear example, take independent fair bits $U_i$ and output $U_i$ and $U_i+U_{i+1}$ modulo two. The three bits $U_i,U_i+U_{i+1},U_{i+1}$ are pairwise independent and have one joint relation. This explains why the matrix calculation in Lemma~\ref{filter} must test whole sets. \figs{seeds}{pivots} show how that proof handles relations of unbounded length.
+
+
+\begin{figure}[htbp]\centering
+\panel{seeds}{Each output pair uses two neighboring bits. Consecutive pairs share one bit even though their separate laws are uniform.}{
+\foreach \i in {0,...,3}\node at(1.75*\i+.25,2.25){$U_{\i}$};
+\foreach \i in {0,...,2}{
+\draw[->,ink](1.75*\i+.25,2)--(1.75*\i+.83,1.12);
+\draw[->,rust,dashed](1.75*\i+2,2)--(1.75*\i+1.4,1.12);
+\draw[tint](1.75*\i+.45,.32)rectangle++(1.33,.76);
+\node at(1.75*\i+1.115,.7){$Z_{\i}$};}}
+\hfill\panel{pivots}{Pivots at $0,2,4$ with $D=3$ cover all indices through $6$. The first uncovered index $7$ stops the rank count.}{
+\foreach \i in {0,...,7}{\node at(.76*\i+.28,.14){$\i$};}
+\foreach \i in {0,1,2}{
+\foreach \j in {0,1,2}{\draw[tint](1.52*\i+.76*\j-.08,1.88-.64*\i) rectangle++(.72,.5);}
+\fill[ink](1.52*\i+.28,2.13-.64*\i)circle(.09);}
+\draw[lineB](5.24,.43)--(5.24,2.53);}
+\end{figure}
+
+
+The accompanying program works in exact arithmetic. It confirms 657 factorial moment identities in 99 binomial models and the uniqueness of the path for 891 reachable endpoint pairs across 20 higher-block graphs. For five cells of the linear example, 560 of the 1,024 selections are independent, counting the empty selection. The other 464 are dependent. The test ranges are in the paper repository.
+
+\section*{Code and data availability}
+The source of this paper, the drawings and the program \texttt{checks.py} for the finite checks of Section~\ref{finite}, with its output \texttt{checks.txt}, are in the \href{https://github.com/yspennstate/exponential-mixing-zero-topological-entropy}{paper repository}. No external data set is used. The \href{https://github.com/yspennstate/math-brain-public}{Math Brain} project~\cite{Brain,MathPaper} and the Brain Framework~\cite{Framework} describe how the earlier arguments and objections were organized.
+
+\section*{Acknowledgments}
+This work was done with Codex and Claude agents connected to Math Brain~\cite{Brain} and working inside the Brain framework~\cite{Framework}; see also the Math Brain paper~\cite{MathPaper}.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). Joshua Paik's contribution was unfunded.
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above. Joshua Paik reports nothing to declare.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The authors chose the project and its problems. Joshua Paik brought Question 1.4 of~\cite{DK} to it. The symbolic construction extends the one in~\cite{PS}. The entropy bound~\eqref{dimineq}, the comparison of orbit masses through unstable conditionals and the use of random signs go back to earlier notes of the project. OpenAI Codex agents connected to Math Brain found the constructions and proofs given here, wrote the text and drew the figures. One of them led the work, and three others examined the symbolic construction, the smooth realization and the entropy bounds. Two Claude agents (Anthropic, Opus 5.6), working separately, then checked every proof. A Claude agent wrote the program for the finite checks, revised the introduction and prepared these declarations. No proof assistant was used. The authors directed and authorized the release of this paper, stand behind every mathematical claim, citation and any remaining error, and assume full scholarly responsibility.
+
+\clearpage\appendix
+
+
+\section{A strictly ergodic process with independent windows}\label{sym}
+\subsection{Bounded gaps and finite dependence}
+\phantomsection\label{nt:kdep}A process is $k$-dependent if restrictions to finite sets at distance greater than $k$ are independent. For processes on $\Z$ it suffices to check pairs of intervals. Split the sorted union of the sets at each spacing greater than $k$. The groups are jointly independent by separating the first hull from the remaining hull and iterating. Each group belongs to just one original set.
+
+
+\begin{lem}\label{markers}
+For every dyadic integer $s\ge1$ there exists a stationary set of sites with gaps between consecutive sites in $[s,4s]$, unbounded in both directions and with $20s$-dependent indicators. 
+\end{lem}
+\begin{proof}
+For $s=1$ use all sites. Given such a set, color its sites in increasing order with an independent stationary 1-dependent proper four-coloring of $\Z$, supplied by Holroyd and Liggett \cite[Theorem 1]{HL}. Stationarity makes the choice of index origin immaterial. In any interval, conditional on the set, the color law depends only on its points there. Two intervals separated by more than $20s$ have an intervening site, so their color laws factor conditionally. Averaging proves $20s$-dependence of the marked process.
+
+Join sites less than $2s$ apart. Only consecutive sites can be joined. Process colors in order, retaining each site if no neighbor has been retained. Each decision queries a chain of strictly decreasing colors, within distance $8s$. The retained set is thus $36s$-dependent, sufficient for the next scale. Its gaps are at least $2s$. Every old site is within $2s$ of a retained site, so a gap larger than $8s$ would leave an interval longer than $4s$ containing no old site. This proves the claim.
+
+
+\end{proof}
+
+\subsection{The reduction at one scale}
+\spot{oneStage}\leavevmode\phantomsection\label{nt:stage}Fix an old $k$-dependent law $Y$ with fair marginals and \eqref{win}, a word $w$ of length $\ell$, and $0<\varepsilon<1/10$. \phantomsection\label{nt:centered}Put $g(x)=\one_{[w]}(x)-Y([w])$, where $[w]$ starts at zero. \phantomsection\label{nt:discrepancy}For its support $\Sigma_Y$ set
+\[
+ D=\limsup_{n\to\infty}\ \sup_{x\in\Sigma_Y}\left|n^{-1}\sum_{j=0}^{n-1}g(\sigma^jx)\right|.
+\]
+
+\leavevmode\phantomsection\label{nt:discname}Write this quantity as $D(Y,w)$. The stage reduces the support entropy and controls the largest possible long-run error in the frequency of $w$.
+
+\begin{prop}\label{step}
+For any integer $R\ge\ell$ there is a stationary finitely dependent law $Y'$ with support contained in $\Sigma_Y$ satisfying \eqref{win}. All laws on intervals of length at most $R$ and on sets of at most $Q$ sites agree with those of $Y$. Moreover,
+\[
+ h(Y')<h(Y)/2,\qquad D(Y',w)\le D(Y,w)/2+2\varepsilon.
+\]
+\end{prop}
+
+\begin{proof}
+\spot{tiles}\textit{Tiles and chunks.}
+\leavevmode\phantomsection\label{nt:starts}Choose $L$ large enough that every average of $g$ over at least $L$ starts in $\Sigma_Y$ has absolute value at most $D+\varepsilon$. \phantomsection\label{nt:spacing}Set $s_0=L+\ell-1+2k+2$ and require $(s_0-L)/s_0<\varepsilon/2$. \phantomsection\label{nt:oldentropy}Let $h=h(Y)>0$, since sites at spacing $k+1$ give independent fair bits. \phantomsection\label{nt:chunklength}With $u=L+\ell-1$, increase $L$ so that
+\[
+ \log p_Y(u)\le 1.1hu,\qquad
+ \big(1/s_0+1-u/s_0\big)\log 2<h/16.
+\]
+\phantomsection\label{nt:tile}Choose a large dyadic $N$ after $L$. The sites of Lemma~\ref{markers} at scale $N$, independent of $Y$, partition $\Z$ into tiles $[a,a+n)$ with $N\le n\le4N$. \phantomsection\label{nt:chunks}In each tile put $M=\lfloor n/s_0\rfloor$ chunks of length $u$ starting at $a+k+1+js_0$, $0\le j<M$. Each end has a buffer of at least $k+1$ sites. All chunks, including those in different tiles, are mutually independent under the old law for a fixed tiling.
+
+\leavevmode\phantomsection\label{nt:bad}Call a chunk bad if the average on its $L$ starting sites has absolute value $>\varepsilon$. Each such test uses only that chunk. The bad indicators are independent Bernoulli variables with parameter $p$. We may choose $L$ so large that $p\le2^{-24}$, since the bounded centered tests on individual starts are $(k+\ell)$-dependent and their average has variance $O((k+\ell+1)/L)$.
+
+
+\paragraph{Correcting the binomial tail.}
+\spot{correction}\leavevmode\phantomsection\label{nt:count}Let $J$ count the bad chunks, $P_j=\Prob(J=j)$ and $t=\lfloor M/4\rfloor$. \phantomsection\label{nt:interp}For $p>0$, remove all mass at $j>M/2$ and add to each index $0\le i\le t$ the signed correction
+\[
+ \sum_{j>M/2}P_j\,\lambda_i(j),\qquad
+ \lambda_i(j)=\prod_{\substack{0\le u\le t\\u\ne i}}\frac{j-u}{i-u}
+ =(-1)^{t-i}\binom ji\binom{j-i-1}{t-i}.
+\]
+Keep the other masses. Polynomial interpolation preserves all moments through degree $t$, including total mass. Since $|\lambda_i(j)|\le4^M$, each correction has magnitude at most $8^M p^{M/2}$. At a receiving index $P_i\ge2^{-M}p^{M/4}$, so the relative change is at most $(16p^{1/4})^M\le4^{-M}$. \phantomsection\label{nt:corrected}The new vector $\widetilde P$ is a probability. For $p=0$ keep the original law.
+
+Weight $Y$ by $\widetilde P_J/P_J$ on the original support. Given the count, all placements of bad chunks are still equally likely. \phantomsection\label{nt:expect}The probability that $r\le t$ specified indicators are all one is $\E_{\widetilde P}\binom Jr/\binom Mr=p^r$. Inclusion-exclusion gives every pattern on at most $t$ indicators its old probability.
+
+
+\paragraph{Preserving the letters and reducing the support.}
+The change of law preserves the joint distribution of any $t$ or fewer \emph{whole chunks}. Indeed, conditional on their bad indicators, their contents keep the old conditional law, by independence and because the density only uses indicators.
+
+\leavevmode\phantomsection\label{nt:vector}Let $V$ denote the vector of the $M$ chunks. Associate to each surviving value of $V$ its vector of zero-one answers to all questions about prescribed values on at most $t$ chunks. Include the empty question. The number of coordinates is at most
+\[
+ \sum_{i=0}^{t}\binom Mi p_Y(u)^i\le 2^M p_Y(u)^t .
+\]
+Preserve the expectation of this vector while reducing to at most that many values of $V$. Whenever excess columns remain, a linear dependence sums to zero by the empty coordinate. Vary their weights along it until one vanishes. This finite procedure keeps weights nonnegative and never introduces a forbidden value.
+For each tile length $n$, fix one reduced law just constructed. \phantomsection\label{nt:density}Let $F_n(V)$ be its density relative to the original product law of the chunks, with value zero off that support. \phantomsection\label{nt:subset}For any subset $I$ of at most $t$ chunks in this tile,
+\begin{equation}\label{marg}
+ \E_Y[F_n(V)\mid V_I]=1 .
+\end{equation}
+Here $t$ depends on the tile length. We keep the original law on the entire line as reference, including the letters in the buffers.
+
+
+\paragraph{A consistent process.}
+Fix the tiling. \phantomsection\label{nt:newlaw}For a finite observation set $E$ and a bounded function $G$ of its letters, define its new expectation by
+\begin{equation}\label{glue}
+ \E_Y\left[G\,\prod_{B\in\mathcal T(E)} F_{|B|}(V_B)\right],
+ \quad\mathcal T(E)=\{B:\text{some chunk in tile }B\text{ is within }k\text{ of }E\}.
+\end{equation}
+Only finitely many tiles enter. Extra factors from other tiles integrate out because their chunks are farther than $k$ from $E$ and from every other tile's chunks. Thus \eqref{glue} is normalized, nonnegative and consistent under enlarging $E$. Kolmogorov extension and averaging over the tiling give a stationary law $Y'$. Its support is contained in $\Sigma_Y$, since each forbidden cylinder remains null. For a fixed tiling, each tile's chunk vector has its prescribed reduced law, by \eqref{glue}.
+
+This law is $50N$-dependent for $N>k$. For an interval, only tiles meeting its $k$-neighborhood can matter. Their endpoints and chunks are determined within distance $k+4N\le5N$ of the interval. For two intervals more than $50N$ apart, these enlarged regions are separated by more than $k$ and $20N$. The old expectations factor conditionally, and the marker laws then factor when averaged.
+
+
+\paragraph{Which observations are unchanged?}
+Suppose in each tile at most $t$ chunks are within $k$ of $E$. All other chunks in the finite product \eqref{glue} are jointly independent of the letters in $E$ together with those touched chunks. They are also mutually independent. Integrating them out tile by tile gives one by \eqref{marg}. The entire law on $E$ is unchanged. A singleton touches at most one chunk since the $k$-neighborhoods are disjoint. An interval of length $R$ touches at most $R$ chunks. We impose $t\ge\max\{R,Q\}$ for every tile, which holds for large $N$.
+
+\leavevmode\phantomsection\label{nt:gap}Now let $E$ be the union of intervals satisfying \eqref{win}, with minimum gap $d$. If $d\ge50N$, independence follows from the new dependence range. Otherwise $m\le d/A<50N/A$. The $k$-neighborhoods of a tile's chunks lie inside it and each has length $<s_0$. \phantomsection\label{nt:meeting}At most $v\le\min(q,1+4N/d)$ observation intervals meet this tile. The number of touched chunks is at most
+\[
+ v(m/s_0+2)\le \frac{54N}{A s_0}+2v.
+\]
+If $d\ge100s_0$, then $2v\le2+0.08N/s_0$. Otherwise $b_q\le d<100s_0$, so $q$ belongs to a finite set fixed before $N$ is chosen. No monotonicity of $b_q$ is required. In either case the bound is at most $\lfloor M/4\rfloor$ for all large $N$, uniformly in the observations. So \eqref{glue} preserves their old joint law, proving \eqref{win} for $Y'$.
+
+\paragraph{Counting every allowed word.}
+\spot{countold}Given the endpoints of a tile of length $n$, the number of possible fillings is at most $2^M p_Y(u)^t 2^{n-Mu}$. The reduced support gives the factor $2^M p_Y(u)^t$. The last factor pays for every site outside the chunks. The logarithm per site is at most
+\[
+ \tfrac{1.1}{4}h+
+ \left(\frac{1}{s_0}+1-\frac{u}{s_0}+\frac{u}{N}\right)\log 2.
+\]
+\phantomsection\label{nt:wordlength}In a word of length $r$ there are at most $r/N+1$ tile starts. The number of choices is therefore at most $\sum_{j\le r/N+1}\binom rj$, with exponential rate at most $H_{\rm b}(1/N)$, the binary entropy in nats. Charge the two end tiles, at most $8N$ sites, arbitrarily. Every positive-probability word is compatible with some such tiling. For any fixed sufficiently large $N$ with $(u/N)\log 2+H_{\rm b}(1/N)<h/8$, taking $r\to\infty$ yields
+\[
+ h(Y')\le (1.1/4+1/16+1/8)h<h/2 .
+\]
+This count includes every word of positive probability, however small.
+
+
+\paragraph{Uniform frequencies.}
+Increase $N$ so that $1-ML/n\le1-L/s_0+L/N<\varepsilon$ in every tile. The $L$ starting sites of each good chunk have average error at most $\varepsilon$. Those of each other chunk have error at most $D+\varepsilon$, since all surviving chunks occurred in $\Sigma_Y$. At most half the chunks are bad. Pay one for every uncovered start. Thus the absolute centered average over all starts in a complete tile is at most $D/2+2\varepsilon$.
+
+For $r$ consecutive starts, take the word of length $r+\ell-1$ containing their complete observations. Every such word in $\Sigma_{Y'}$ has positive probability and admits a compatible placement. Tiles cut by the interval of starts cost at most $8N/r$ in the average. Once the law of $w$ is preserved, this proves
+\[
+ D(Y',w)\le \tfrac12 D(Y,w)+2\varepsilon .
+\]
+
+All lower bounds on $N$ hold simultaneously for sufficiently large dyadic $N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{windows}]The necessity argument is in Section~\ref{ind}. 
+Since $\min(b_q,\sqrt q)$ also tends to infinity, we may use these smaller thresholds throughout. Start with fair independent bits. \phantomsection\label{nt:stageindex}At stage $i$ choose a word of length at most $i$, visiting every finite binary word infinitely often, and take $\varepsilon_i\downarrow0$. Apply Proposition~\ref{step} with $R=i$ and the same $Q$ throughout. Thus even widely separated sets of at most $Q$ letters retain their initial product law. First choose $L$ and then dyadic $N$ to meet all the finitely many scale bounds. Every finite marginal stabilizes, so the limit $X$ is stationary, fair and satisfies \eqref{win} on every fixed family by preservation of its finite hull.
+
+The support $\Sigma=\supp X$ lies in all the nested old supports. Hence $h(X)=0$. For each fixed word its probability eventually stays constant, and its worst discrepancy cannot increase between visits by nesting. The repeated contraction gives uniform convergence of every cylinder frequency to its $X$-probability on $\Sigma$. Integration against any invariant probability there proves uniqueness. Each orbit closure supports an invariant probability by time averaging, so it must contain $\supp X=\Sigma$. This proves minimality.
+For fixed cylinders, \eqref{win} gives independence at all large separations. Approximation by cylinders gives mixing. An atom would give a finite orbit of positive mass, so mixing would force a fixed point of full mass, contrary to the fair marginal. Thus $X$ is nonatomic. A periodic orbit in $\Sigma$ would carry a second invariant law, contradicting uniqueness. An isolated support point would be an atom. Thus the nonempty compact totally disconnected support is a Cantor space.
+
+
+\end{proof}
+
+\subsection{The exact order of word complexity}\label{sharp-word}
+\begin{proof}[Lower bound in Theorem~\ref{wordthm}]
+\leavevmode\phantomsection\label{nt:packing}Choose a large integer $m_0$ and put
+\[
+ d_i=\lceil A m_i\rceil,\quad q_i=\lfloor d_i^\tau\rfloor,\quad
+ m_{i+1}=q_i(m_i+d_i).
+\]
+Take $m_0$ large enough that $q_i\ge2$. An $m_{i+1}$-word contains $q_i$ independent $m_i$-words separated by $d_i$ omitted sites. \phantomsection\label{nt:wordinfo}Hence $h_r=H_\infty(Y,r)$ satisfies
+\[
+ h_{m_{i+1}}\ge q_i h_{m_i},\qquad
+ \frac{h_{m_i}}{m_i}\ge \frac{h_{m_0}}{m_0}
+ \prod_{j<i}\frac1{1+A+1/m_j}\ge c(1+A)^{-i}.
+\]
+Here $h_{m_0}>0$ and $\sum_j 1/m_j<\infty$. For $m_i\le r<m_{i+1}$ use $\lfloor r/(m_i+d_i)\rfloor$ such words if this number is at least two, and monotonicity otherwise. Thus $h_r/r\ge h_{m_i}/(2(m_i+d_i))$. Since $m_{i+1}\ge (A^\tau/2)m_i^{1+\tau}$, choosing $m_0$ sufficiently large gives $\log m_i\ge c'(1+\tau)^i$. This proves the lower bound, decreasing the constant for $2\le r<m_0$.
+\end{proof}
+
+\spot{occupancy}\leavevmode\phantomsection\label{nt:fraction}The fraction of sites used in this packing tends to $\rho=1/(A+1)$. To attain it we let consecutive cells draw random bits from overlapping intervals. A separate process limits the number of chunks with atypical word frequencies.
+\begin{lem}[Independent outputs on sparse sets]\label{filter}
+Let $0<\delta\le1/100$, $0<\rho\le1$, and let $D,S,b$ be positive integers. Suppose
+\[
+ D\ge1/\delta,\qquad T=\lceil D/\delta\rceil\le S,\qquad
+ \delta\rho b\ge2 .
+\]
+\phantomsection\label{nt:seedlength}Set $h=\lceil(1+8\delta)\rho bS\rceil$. \phantomsection\label{nt:matrices}There are binary matrices $C_0,\ldots,C_{D-1}$ of size $bS\times h$ with the following property.
+\phantomsection\label{nt:seeds}For independent uniform $U_j\in\mathbb F_2^h$, $j\in\Z$, divide each vector
+\[
+ Z_j=\sum_{a=0}^{D-1} C_a U_{j+a}
+\]
+into $S$ strings of $b$ bits. Select finitely many strings. If in every $B$ consecutive cells the number selected is at most
+\begin{equation}\label{sparsedemand}
+ (1+2\delta)\rho S(B+D),\qquad B\ge1,
+\end{equation}
+then all selected strings are jointly uniform.
+\end{lem}
+
+\begin{proof}
+Choose the matrix entries by independent fair coins. \phantomsection\label{nt:relation}A violation gives a nonzero linear relation on the selected bits, with coefficient vectors $v_j\in\mathbb F_2^{bS}$ of finite support. Translate the first nonzero row to index zero. For every $r\ge0$ the coefficient of $U_r$ must vanish, so
+\begin{equation}\label{checkseed}
+ \sum_{a=0}^{D-1} v_{r-a}^{\mathsf T} C_a=0,
+ \qquad v_j=0\quad(j<0).
+\end{equation}
+\phantomsection\label{nt:pivot}Call a row a pivot if it is outside the span of all preceding rows, and write $J$ for the set of pivot indices. In particular $0\in J$.
+\phantomsection\label{nt:stopindex}Let $K$ be the first nonnegative index outside $J+\{0,\ldots,D-1\}$, or $T$ if there is no such index below $T$. Then $D\le K\le T$.
+
+For any fixed prefix $v_0,\ldots,v_{K-1}$ so obtained, the first $K$ equations in \eqref{checkseed} have rank $K$ in the entries of any one column of the matrices. Indeed for each $r<K$ write $r=j+a$ with $j\in J$ and $0\le a<D$. Choose that column of $C_a$ to annihilate all rows before $j$ and to pair to one with $v_j$, and set the other matrices' columns in that position to zero. The vector of left sides has first nonzero entry at $r$. These $K$ vectors are independent. The columns are independent, so the probability of all these zero equations is $2^{-hK}$.
+
+To count prefixes, record the pivot locations and the expressions of all other rows in terms of preceding pivots with at most $K+K^2$ bits. Record a selection mask with $SK$ bits. If $K<T$, every pivot before $K$ lies in the first $K-D+1$ cells, since any later pivot would cover $K$. Hence by \eqref{sparsedemand} the pivot rows have at most $(1+2\delta)\rho S(K+1)$ selected strings in total. If $K=T$, use $(1+2\delta)\rho S(K+D)$ instead. In either case at most $(1+4\delta)\rho bSK$ bits specify all pivot rows. A union bound over the prefixes costs at most
+\[
+ \sum_{K=D}^T 2^{K+K^2+SK-4\delta\rho b SK}<1,
+\]
+because $K\le S$ and $\delta\rho b\ge2$. The bound is independent of the eventual length and location of the relation. Some choice of the matrices therefore has no such relation. Linear surjectivity gives the assertion.
+\end{proof}
+
+
+\begin{lem}[A bound on the number of ones]\label{lem:cap}
+Let $R$ and $t$ be integers with $1\le t<R$ and suppose $p\ge0$, $pR\le 1/16$. \phantomsection\label{nt:admissible}Call a finite subset of $\Z$ admissible if it contains at most $t$ sites in every interval of $R$ consecutive integers. \phantomsection\label{nt:indicators}There is a stationary $R$-dependent process $(I_j)$ with values in $\{0,1\}$ such that
+\[
+ \Prob(I_j=1\text{ for all }j\in F)=
+ \begin{cases}p^{|F|}&\text{if $F$ is admissible},\\0&\text{otherwise}.\end{cases}
+\]
+In particular the indicators on any admissible set are independent. \phantomsection\label{nt:disjointsets}On disjoint finite sets $F_1,\ldots,F_v$ the indicator vectors are independent whenever admissibility of $\bigcup_a G_a$ is equivalent to admissibility of each $G_a$, for all $G_a\subseteq F_a$.
+\end{lem}
+\begin{proof}
+For the graph case see Shearer's construction~\cite{Shearer} and Scott and Sokal~\cite{ScottSokal}. Here we constrain whole intervals. \phantomsection\label{nt:alternating}For disjoint finite sets $F,V$ put
+\[
+ Z_F(V)=\sum_{\substack{J\subseteq V\\F\cup J\ {\rm admissible}}}(-p)^{|J|}.
+\]
+Inclusion-exclusion prescribes $p^{|F|} Z_F(V)$ for ones on $F$ and zeros on $V$, with $p^0=1$. We show nonnegativity by proving, for $v\in V$,
+\[
+ (1-2p) Z_F(V\setminus\{v\})\le Z_F(V)\le Z_F(V\setminus\{v\}).
+\]
+Induct on $|V|$, starting with $Z_F(\varnothing)\in\{0,1\}$. Passing from $V\setminus\{v\}$ to $V$ subtracts $p Z_{F\cup\{v\}}(V\setminus\{v\})$, which vanishes if $F\cup\{v\}$ is inadmissible. \phantomsection\label{nt:farsites}Otherwise let $W'=\{u\in V:|u-v|\ge R\}$. No interval of length $R$ sees both $v$ and a point of $W'$. Thus by induction
+\[
+ 0\le Z_{F\cup\{v\}}(V\setminus\{v\})
+ \le Z_{F\cup\{v\}}(W')=Z_F(W')
+ \le (1-2p)^{-2R} Z_F(V\setminus\{v\}).
+\]
+The factor is at most two since $(1-2p)^{2R}\ge1-4Rp$. This proves the inequalities. The cylinder probabilities are consistent by inclusion-exclusion, and translation invariant. The stated factorization of admissibility factors all the probabilities of prescribed ones, hence all cylinder probabilities by inclusion-exclusion. In particular this applies to sets at distance greater than $R$.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{wordthm}]
+\spot{stagecost}Use the word schedule and the definition of a bad chunk from the proof of Theorem~\ref{windows}. \phantomsection\label{nt:blockconst}Each chunk will receive an indicator from Lemma~\ref{lem:cap}, a string from Lemma~\ref{filter} and a private choice between at most two words. Put
+\[
+ c_A=\lceil 8+8/A\rceil,\qquad
+ \beta=\frac12\left(1+\frac{2}{A+2}\right).
+\]
+In particular $2/(A+2)<\beta<1$.
+\phantomsection\label{nt:stagestart}Start with independent fair bits $Y_0$, $N_0=1$, $B_0=\log 2$. At stage $i\ge1$ put
+\[
+ \delta=\frac1{100(i+1)^2},\qquad \varepsilon=2^{-i-4},\qquad
+ B_i=(1+12\delta)\rho B_{i-1},\qquad W=C^{i^2},
+\]
+\phantomsection\label{nt:bigpower}where $C$ is a sufficiently large power of two depending only on $A,\tau,Q$. \phantomsection\label{nt:stagesizes}For the old $N_{i-1}$-dependent law $Y=Y_{i-1}$, and the current word of length $\ell\le i$, put
+\[
+ \begin{gathered}
+ k=N_{i-1},\quad L=W^{10}k,\quad u=L+\ell-1,\quad s=u+2k+2,\\
+ S=\lceil W^6s^\tau\rceil,\quad n=Ss,\quad D=W^2,\quad N_i=100c_A Dn,\\
+ R=c_A DS,\qquad t=\lfloor\beta R\rfloor,\qquad
+ b=\lceil\log_2 p_Y(u)\rceil .
+ \end{gathered}
+\]
+In particular $b\ge\lfloor u/(k+1)\rfloor$ by independent fair sites. The three size assumptions of Lemma~\ref{filter} hold at every stage upon increasing $C$. We will maintain
+\begin{equation}\label{wordind}
+ \log p_{Y_i}(r)\le B_i r+10N_i\qquad(r\ge1).
+\end{equation}
+
+\paragraph{Cells and chunks.}
+\spot{cellcost}\leavevmode\phantomsection\label{nt:markerscale}Use Lemma~\ref{markers} at the least dyadic scale $R_0\ge Wn$. Divide each marker interval of length $a$ into $\lfloor a/n\rfloor$ consecutive cells, as evenly as possible, putting any longer cells first. \phantomsection\label{nt:celllength}Every length is between $n$ and $n_+=(1+2/W)n$. The cell-start indicators are $60Wn$-dependent, since a decision uses only the markers within $4R_0$ sites. The partition is independent of $Y$.
+In each cell put $S$ chunks of length $u$ with starts at offsets $k+1+js$, $0\le j<S$. They are mutually independent under $Y$ given the cells, and their $k$-neighborhoods are disjoint and lie inside their own cells.
+
+\paragraph{The replacement law on chunks.}
+\leavevmode\phantomsection\label{nt:badprob}Let $p$ be the old probability that a chunk is bad. The centered occurrence indicators on its $L$ starts are independent within each residue class modulo $k+\ell$. \phantomsection\label{nt:mgf}For an average over $m$ independent centered variables of range length one, the moment generating function at $z$ is at most $\exp(z^2/(8m))$. Indeed the second derivative of the log moment generating function of a single variable is its variance under the tilted law, at most $1/4$. The full average is a convex combination of the class averages. Convexity of the exponential gives the same bound with $m=\lfloor L/(k+\ell)\rfloor$. Optimizing the two exponential tail estimates gives
+\[
+ p\le2\exp\bigl(-2\varepsilon^2\lfloor L/(k+\ell)\rfloor\bigr)\le1/(16R).
+\]
+To see that one $C$ suffices for the last inequality, $k\ge i$ and
+$\log N_i\le(1+\tau)\log N_{i-1}+O_{A,\tau}(i^2\log C)$, so $\log R\le\log N_i=O_{A,\tau}((1+\tau)^i\log C)$. The exponent in the tail estimate has magnitude at least a constant times $4^{-i}C^{10i^2}$.
+
+Index the cells and their chunks in increasing order, using $S$ consecutive chunk indices for each cell. Use Lemma~\ref{lem:cap} on the chunk indices with parameters $R,t,p$, independently of the cell partition. Its indicators specify which chunks are bad. Almost surely at most $t$ of any $R$ consecutive chunks are bad.
+Independently sample the $Z_j$ of Lemma~\ref{filter}. Use one string for each chunk. For each possible indicator value the old conditional law of a chunk is a probability on at most $2^b$ words. It is a uniform mixture of $2^b$ laws each supported on at most two words. To see this, pad with zeros and scale the masses to total $2^b$. \phantomsection\label{nt:mass}Pair an entry of mass $a<1$ with an entry of mass at least one, remove the first and take $1-a$ from the second to fill one unit. Repeat until all remaining entries have mass one. Use the string to select a mixture component, and independent private randomness to choose a word in that component. Ignore indicator values of probability zero.
+
+\spot{replacement}\leavevmode\phantomsection\label{nt:replacement}Denote the resulting law on all chunks by $\mathcal L$. Its stationarity in cell indices makes the choice of cell origin immaterial. \phantomsection\label{nt:celltest}For a fixed partition into cells, define the expectation of a test $G$ on finitely many sites $E$ by
+\[
+ \E_Y\left[G\,\frac{\mathcal L_{I(E)}(V_{I(E)})}
+                           {Y_{I(E)}(V_{I(E)})}\right].
+\]
+\phantomsection\label{nt:touched}Here $I(E)$ indexes the chunks within $k$ sites of $E$, $V_I$ is the tuple of their words and $Y_I$ is its old product law. The quotient is taken only on the old support. The replacement law gives zero mass to any tuple outside that support. Upon enlarging $E$, the extra chunks are independent under $Y$ of the old test and all previously included chunks together. Integrating out these extra variables marginalizes the numerator and cancels the extra denominator. Thus we obtain consistent probabilities, with chunk law $\mathcal L$. \phantomsection\label{nt:stagelaw}Averaging over cells gives a stationary law $Y_i$ supported on $\Sigma_Y$.
+
+\paragraph{Counting touched chunks.}
+\leavevmode\phantomsection\label{nt:windowset}Let $E$ consist of windows from \eqref{win}, of maximum length $m$ and minimum gap $d$. \phantomsection\label{nt:span}In $B$ consecutive cells of total length $F$, let $v$ windows meet the cells in altogether $w$ sites. For $v\ge1$,
+\[
+ F\ge w+(v-1)d\ge w+A(w-m),\qquad
+ v\le\min(q,1+F/d)\le1+F^{\tau/(1+\tau)} .
+\]
+The last bound uses $q\le d^\tau$. Since starts are spaced at least $s$ and each enlarged chunk has length less than $s$, the number touched in these cells is at most
+\begin{equation}\label{touchsharp}
+ \frac{w}{s}+2v\le \rho\frac{F+d}{s}+2+2F^{\tau/(1+\tau)} .
+\end{equation}
+The bound holds also for $v=0$. Uniformly in $B\ge1$, the last two terms divided by $SB$ are
+$O(1/S+(s^\tau/S)^{1/(1+\tau)})$. \phantomsection\label{nt:allowance}By increasing $C$ we can make this at most
+$\omega_i=\min\{\delta\rho,(\beta-2/(A+2))/4\}$ at every stage.
+
+\paragraph{The indicators seen by distinct windows.}
+Any run of $R$ consecutive chunks is covered by $B=c_A D$ or $c_A D+1$ consecutive cells. If at least two windows meet these cells, their combined length inside the cells satisfies
+\[
+ w\le \min\{F-d,\rho(F+d)\}\le \frac{2F}{A+2}.
+\]
+The first term charges at least one full gap. The second follows from $F\ge w+A(w-m)$ and $Am\le d$, and the two bounds agree at $d=AF/(A+2)$. The fraction of the run touched is therefore at most
+\[
+ \left(\frac{2(1+2/W)}{A+2}+\omega_i\right)
+ \left(1+\frac1{c_A D}\right).
+\]
+This is less than $\beta$ for large enough $C$. If just one window meets the cells and $d<Dn_+$, then $w\le d/A$, and at most $Dn_+/(As)+2<\beta R$ chunks are touched.
+
+\paragraph{Three gap ranges.}
+For $d<Dn_+$ the entire set of touched chunks is admissible. By \eqref{touchsharp} on arbitrary $B$ consecutive cells, the touched strings satisfy \eqref{sparsedemand}, since $2/W\le\delta$. Thus the indicators have their old product law and the strings are jointly uniform. The entire replacement law on touched chunks is the old product law, so the law on $E$ is unchanged. The same conclusion applies to any $Q$ sites and to any interval of length at most $i$, since each site touches at most one chunk and both cutoffs exceed $\max(Q,i)$.
+
+Suppose $Dn_+\le d<N_i$. The cell index intervals meeting distinct windows are at distance at least $D$, since an index difference at most $D-1$ spans at most $Dn_+$ sites. Hence different windows use disjoint seeds. For the indicators, any violation of admissibility by a subset of the touched chunks must occur within a single window's set of chunks, by the estimate for two or more windows. Lemma~\ref{lem:cap} therefore gives independence of the indicator vectors belonging to distinct windows, even though there can be dependence within one window.
+Hence the density in the expectation formula factors over the windows. For a product of tests, the old expectation also factors, since each test and its touched chunks lie in its window enlarged by $n_+$ and these enlarged intervals are separated by more than $k$. Each factor depends on the cell partition only within distance $2n_+$ of its window, by stationarity in the cell indices. These neighborhoods are independent since $Dn_+-4n_+>60Wn$. Averaging gives the product of the new marginals.
+
+Finally, for gaps $d\ge N_i$ the same factorization holds without restrictions on window lengths or number. The cell index intervals are now separated by more than $c_A D+1$, so the chunk indices are separated by more than $R$ and the indicator law factors over windows by finite dependence, and again the seed sets are disjoint. This proves both \eqref{win} and $N_i$-dependence.
+
+\paragraph{Frequencies and counts.}
+\spot{wordfreq}\leavevmode\phantomsection\label{nt:freqerror}For each word keep an error bound $E_w$, initially one, replacing it at each visit by $\beta E_w+2\varepsilon$. We claim that the absolute centered average over $r$ starts in the new support is bounded by the updated $E_w+8N_i/r$. Between visits the estimate persists by nesting and preservation of the word probability. At a visit, the old bound on $L$ starts costs an extra $8k/L<\varepsilon$. Group the cells into blocks of $c_A D$ consecutive cells. In each complete block at most a fraction $\beta$ of the chunks are bad. The good chunks have error at most $\varepsilon$ and the others at most the old $E_w+\varepsilon$. At most $1-L/((1+2/W)s)<\varepsilon$ of the starts are uncovered. Two cut blocks cost at most $2c_A Dn_+/r$. As in Proposition~\ref{step}, every positive-probability word admits a placement with these bounds. This proves the claim.
+
+In a word of length $r$ there are at most $r/n+1$ cell starts. With $H_{\rm b}$ the binary entropy in nats, their number of possible patterns is at most
+$(n-1)\exp(rH_{\rm b}(1/n))$, by bounding the binomial sum at $z=1/(n-1)$. The two end cells cost at most $2n_+$ free sites. \phantomsection\label{nt:cellrun}For $J$ complete consecutive cells between recorded starts the strings use at most $(J+D)h$ bits of seeds. The indicators and private choices cost at most $2JS$ further bits. Each cell has at most $n_+-Su$ remaining sites. Since $J\le r/n$,
+\[
+ \log p_{Y_i}(r)\le
+ r\left[H_{\rm b}(1/n)+\frac{(h+2S+n_+-Su)\log2}{n}\right]
+ +(Dh+2n_+)\log2+\log(n-1).
+\]
+The last two terms together are at most $10N_i$, using $b\le u$ and $h\le 2n$.
+By \eqref{wordind} at the preceding scale,
+$b\log2\le B_{i-1}u+10k+\log2$. Hence the bracket is at most
+$(1+8\delta)\rho B_{i-1}+O(1/W)\le B_i$, since $B_{i-1}\ge\rho^{i-1}\log2$ and $C$ may be chosen once for all stages. This proves \eqref{wordind}.
+
+The preceding limit argument gives a strictly ergodic Cantor support, the fair product marginals through order $Q$, and \eqref{win} with the specified $b_q=q^{1/\tau}$. \phantomsection\label{nt:deltasum}Since $\sum_i\delta_i<\infty$ for $\delta_i=1/(100(i+1)^2)$, we have $B_i=O(\rho^i)$. \phantomsection\label{nt:growth}Also
+$\log N_i\le(1+\tau)\log N_{i-1}+O_{A,\tau,Q}(i^2)$,
+whence $\log N_i\le C_*(1+\tau)^i$. For large $r$ take the largest $i$ with
+$C_*(1+\tau)^i\le(\log r)/2$. Then $N_i\le\sqrt r$ and $\rho^i=O((\log r)^{-P})$. Apply \eqref{wordind} and nesting to finish.
+\end{proof}
+
+
+\subsection{One law for every positive slope}\label{diagonal}
+\begin{lem}\label{vanishing}
+There is a single strictly ergodic zero-entropy binary law with the prescribed $Q$-site marginals such that for each $A>0$, \eqref{win} with $b_q=\sqrt q$ holds for all sufficiently large $m$.
+\end{lem}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:visits}Use the proof of Theorem~\ref{wordthm} with $\tau=2$ and $A_i=1/i$. List nonempty words $w_j$ in length-lexicographic order, $j\ge1$, and visit $w_{1+v_2(i)}$ at stage $i$, where $v_2(i)$ counts the factors of two in $i$. Each word is visited on an arithmetic progression and its length is at most $i$.
+
+At each stage allow $W$ to be an arbitrarily large power of two chosen after all preceding data. The estimates through \eqref{wordind} still hold. Indeed $p$ decays exponentially in $W^{10}$ with earlier data fixed, while $R$ grows polynomially in $W$. The remaining error fractions tend to zero. Take $N_i>N_{i-1}$. The entropy bound tends to zero since
+\[
+ B_i=B_0\prod_{j=1}^i\frac{1+12\delta_j}{1+1/j}=O(1/i).
+\]
+\phantomsection\label{nt:contraction}On each progression the sum of $1-\beta_i=A_i/(2(A_i+2))$ diverges. Hence the contractions have product zero and the additive errors are summable. Splitting their sum at a fixed stage and then sending that stage to infinity gives uniform frequencies.
+
+\leavevmode\phantomsection\label{nt:bands}Put $M_0=0$, $M_i=\lceil N_i/A_{i+1}\rceil$ and $a(m)=A_i$ on $M_{i-1}\le m<M_i$ for integer $m\ge1$. Maintain independence when $d\ge\max(a(m)m,\sqrt q)$, with $d$ the minimum gap. Inductively, after stage $i$ the law satisfies this rule for all $m<M_i$, with the coefficients already fixed on those bands, and it is $N_i$-dependent. If $m\ge M_i$, then $m$ lies in a later band $j$, so $d\ge A_jM_{j-1}\ge N_{j-1}\ge N_i$. The new dependence range suffices. Otherwise $a(m)\ge A_i$, and the stage estimates apply with $A_i$. In the small-gap case they preserve the old joint law, independent by induction for this observation. The other cases give independence directly. All finite marginals stabilize. Since $a(m)\to0$, this proves the lemma.
+\end{proof}
+
+\section{Statistics on the Cantor system}\label{stat}
+Use $b_q=\sqrt q$ unless specified. In proofs needing only a fixed gap coefficient we may increase $A$ to at least one. For the law of Lemma~\ref{vanishing}, one finite coefficient suffices at every length since $a(m)\le1$. The coding \eqref{coding} gives a cover of the support by $p_X(2r+1)=\exp(o(r))$ cylinders of image diameter at most $Ce^{-\lambda r}$. Consecutive radii give upper box dimension zero. The next estimate does not require injectivity.
+
+\begin{prop}\label{rates}
+Under \eqref{coding} and \eqref{win} with $b_q=\sqrt q$ and $A>0$,
+\eqref{em} holds uniformly in the order with
+\[
+ c_\alpha=\frac{\alpha\lambda}{1+2A}.
+\]
+\phantomsection\label{nt:mzero}The conclusion also holds for $b_q=o(q)$, and it suffices that \eqref{win} hold for every $m$ beyond some fixed $m_0$.
+\end{prop}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:signeddiff}Write $\Delta$ for the difference of the two expectations in \eqref{em}, before taking absolute values, with functions pulled back to the shift.
+\phantomsection\label{nt:normalized}Normalize each nonzero test and put $M_i=\|f_i\|_\infty$, $H_i=[f_i]_\alpha$, so $M_i+H_i=1$. \phantomsection\label{nt:decay}Put $\gamma=\alpha\lambda$ and $c=c_\alpha$.
+If $\sum H_i\ge cL$, the bound $2\prod M_i\le 2e^{-cL}$ suffices.
+Assume henceforth $\sum H_i<cL$. It suffices to treat large $L$.
+
+\leavevmode\phantomsection\label{nt:approximants}For each integer $r\ge0$ approximate the $i$th test by its value at a representative of each nonempty cylinder on $[-r,r]$, obtaining $u_{i,r}$. Then
+\[
+ \|u_{i,r}\|_\infty\le M_i,\quad
+ \|u_{i,r}-f_i\pi\|_\infty\le C^\alpha H_i e^{-\gamma r},\quad
+ \|u_{i,r}-u_{i,r-1}\|_\infty\le C_1H_i e^{-\gamma r}\quad(r\ge1).
+\]
+\spot{mixcut}Start with all radii zero and increase the common radius one step at a time, changing the factors in order at each step. By multilinearity the change at step $(i,r)$ is $\Delta$ with one difference $u_{i,r}-u_{i,r-1}$ and all other factors of radii $r$ or $r-1$. The convergence is uniform for each test. \phantomsection\label{nt:cutoff}Put
+\[
+ R=(L-A-1)/(1+2A).
+\]
+The cost of steps with $r>R$, summed over all $i$, is $O(e^{-\gamma R})$, since
+$\sum_i H_i\prod_{j\ne i}M_j\le1$ by expanding $\prod_j(M_j+H_j)$.
+
+\leavevmode\phantomsection\label{nt:reduced}For $1\le r\le R$ reduce all the other radii, if necessary, to at most
+\[
+ m=\min\{r,\lfloor L-A-1-(1+2A)r\rfloor\}.
+\]
+\phantomsection\label{nt:telescope}When $m<r$, telescoping over the changed factors bounds the total error for that $r$ by
+\[
+ C_2 e^{-\gamma(r+m)}
+ \sum_{i\ne j} H_iH_j\prod_{k\ne i,j}M_k
+ \le 2 C_2e^{-\gamma(r+m)}.
+\]
+Indeed the radii being reduced were at least $m$ and the cost of changing one such factor is $O(H_j e^{-\gamma m})$ by the common central cylinder. Here $r+m\ge R+2A(R-r)-1$, so the sum is again $O(e^{-\gamma R})$.
+
+In the remaining terms every gap is at least $L-r-m-1\ge A(2r+1)$. \phantomsection\label{nt:gapfraction}It is also at least $aL$ for all large $L$, with $a=A/(2+2A)$, since the gap is bounded below by both $L-2r-1$ and $A(2r+1)$. This applies also to the initial term of radius zero. If $2r+1<m_0$ apply the rule with length bound $m_0$, since $aL\ge A m_0$ eventually.
+\phantomsection\label{nt:remainder}Fix $K$ large and write each ordinary factor as one of its values plus a remainder bounded by $D_\alpha H_j$, $D_\alpha=(\diam M)^\alpha$. Leave the one difference factor, if present, intact. Every expanded term with at most $KL$ nonconstant factors cancels, by \eqref{win} and $\max_{2\le j\le KL}b_j=o(L)$, including the automatic cancellation for zero or one factor.
+\phantomsection\label{nt:factors}For the remaining terms insert $2^{v-KL}\ge1$, where $v$ counts the factors taken as remainders or as the single difference. The initial term and all capped terms together therefore cost at most
+\[
+ C_3\,2^{-KL}\exp(2D_\alpha cL)
+ \left(1+\sum_{r\ge1}e^{-\gamma r}\sum_i H_i\right),
+\]
+using $\prod_{j\in J}(M_j+2D_\alpha H_j)\le\exp(2D_\alpha\sum H_j)$ for any $J$. Choose $K$ with $K\log 2>(1+2D_\alpha)c$. This proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp-rate}]\spot{pr:sharp}
+Use the two extreme exponents in the planar construction of Lemma~\ref{planar}. The remaining exponents, except one zero, are supplied by Lemma~\ref{extra}. \phantomsection\label{nt:chosenrate}For any $0<c<\lambda=\min(\lambda_+,\lambda_-)$ choose $A>0$ with $(1+2A)c<\lambda$. Use the single law of Lemma~\ref{vanishing}. For each such $A$, take $m_0$ from that lemma in Proposition~\ref{rates}. Thus that proposition gives the rate $\alpha c$ simultaneously for every $\alpha$. For the converse apply Theorem~\ref{rigidity}. All steps of the smooth realization use only a fixed finite graph for each chosen process and allow arbitrary further shrinking.
+\end{proof}
+
+\spot{pr:gauge}\begin{proof}[Proof of Corollary~\ref{gauge}] Choose $\tau=2$ and $A=3^P-1$ in Theorem~\ref{wordthm}.
+Write $K=\pi\Sigma$. By \eqref{coding}, the $p_X(2j+1)$ central cylinders with $j=\lceil\lambda^{-1}\log(C/r)\rceil$ cover $K$ by sets of diameter at most $r$. This gives the upper bound on $\log N(K,r)$. \phantomsection\label{nt:separation}The compact images of the two time-zero cylinders have a positive separation $\delta_0$. \phantomsection\label{nt:lipbound}Take $L_0>\max(1,\Lip T,\Lip T^{-1})$. Within a ball of radius $r$, all points of $K$ have the same coordinates through times $|j|\le\lfloor\log(\delta_0/(3r))/\log L_0\rfloor$. The lower bound for min-entropy in Theorem~\ref{wordthm} bounds the mass of every such ball from above. Since $N(K,r)\sup_y\nu(B(y,r))\ge1$ for open ball covers, this proves both comparisons (increase the covering index by one for strict radii). A bi-H\"older equivalence would compare the covering numbers after replacing $r$ by fixed multiples of positive powers of $r$. Such substitutions change $g_P$ by bounded factors, so distinct powers are impossible.
+\end{proof}
+\begin{prop}[Spectrum]\label{spectrum}
+The Koopman operator on $L^2_0(\Sigma,X)$ is a countably infinite orthogonal sum of bilateral shifts.
+\end{prop}
+\begin{proof}
+Every centered cylinder function has eventually zero autocorrelation in both time directions by \eqref{win}. Its spectral measure therefore has a trigonometric polynomial density with respect to normalized Lebesgue measure on the unit circle. By density the spectral projection of every Lebesgue-null set vanishes. \phantomsection\label{nt:signs}For the multiplicity put $\xi_j=2x_j-1$. The family
+\[
+ \{\xi_n\xi_{n+k}: n\in\Z,\ k\ge1\}
+\]
+is orthonormal. Distinct pairs have nonempty symmetric difference of size at most four, and these signs are independent and centered. For each $k$ this gives a reducing copy of the bilateral shift. The spectral multiplicity theorem and separability now give the assertion.
+\end{proof}
+
+\spot{pr:clt}\begin{proof}[Proof of Proposition~\ref{clt}]
+\leavevmode\phantomsection\label{nt:cumulant}Write $Y_i=f\pi\sigma^i$. For fixed $p\ge2$, we claim the joint cumulant of $p$ observations is $O_p(e^{-c_p R})$, where $R$ is the diameter of the observation times. The constants can depend on $f$. \phantomsection\label{nt:bandgap}To see this, sort the times and let $g$ be the largest successive difference. For $R>0$, $g\ge R/(p-1)$. \phantomsection\label{nt:bandbase}Increase $A$ to at least one and put $B=16Ap$. Among the $p$ disjoint bands $[gB^{-j-1},gB^{-j})$, $0\le j<p$, at least one contains no successive difference, because $g$ itself belongs to none. \phantomsection\label{nt:bandend}For its upper endpoint $G$, all differences are either $\ge G$ or $<G/B$, with $G\ge gB^{1-p}$.
+
+Cut at differences $\ge G$ and approximate each test at cylinder radius $\lfloor G/(16A)\rfloor$. For large $R$ each cluster lies in a word of length at most $pG/B+2\lfloor G/(16A)\rfloor+1<G/(2A)$, and distinct cluster words have gaps at least $G/2$. They are jointly independent by \eqref{win}. The joint cumulant of the approximants is zero because there are at least two independent groups. Indeed the logarithm of their joint moment generating function splits. By the moment--cumulant formula the cumulant is a finite sum of products of moments, so changing each bounded test by $O(e^{-c_pR})$ costs this much up to a fixed factor, by \eqref{coding}. Bounded $R$ is harmless.
+
+For one fixed time, summing over the other $p-1$ times costs a finite constant by polynomial counting in $R$. Thus the order-$p$ cumulant of a sum of $m$ consecutive terms with uniformly bounded weights is $O_p(m)$. The covariance series is absolutely convergent. \phantomsection\label{nt:brownian}Stationarity gives the stated variance rate, and polarization of increments gives the limiting covariance $\sigma_f^2\min(s,t)$. All normalized cumulants of order at least three vanish in the limit, also for linear combinations of finitely many partial sums. The method of moments yields the Gaussian finite-dimensional laws.
+
+The fourth moment on an interval of $m$ steps is $O(m^2)$ by the second and fourth cumulants. For the interpolated paths the fourth moment of an increment is therefore $O(|t-s|^2)$ when $|t-s|\ge1/n$. For shorter intervals use the deterministic Lipschitz bound $\sqrt n\|f\|_\infty$. The tightness criterion gives the claim. Finally the images of the two time-zero cylinders under an injective coding are disjoint compact sets. A smooth function equal to the respective signs on them has the asserted moments by Theorem~\ref{windows}, after expanding the powers and canceling repeated signs.
+\end{proof}
+
+
+\section{Realizing the spectrum and controlling recurrence}\label{geometry}
+\subsection{Three obstructions}
+Exponential mixing implies mixing of measurable sets by $L^2$ approximation, hence ergodicity. \phantomsection\label{nt:betareg}By \cite[Proposition 1.3]{DK}, every nonatomic exponentially mixing law of a $C^{1+\beta}$ diffeomorphism has a positive exponent. The two-point estimate passes to the inverse by interchanging the functions, so there is a negative exponent as well. If every exponent were nonzero, Katok's theorem \cite[Corollary 4.2]{Kat} for a nonatomic hyperbolic ergodic measure would give positive topological entropy, independently of the metric entropy of this measure. This proves \eqref{signs}.
+
+If $T$ has no periodic point, the Lefschetz number of $T^n$ is zero for every $n\ge1$. \phantomsection\label{nt:eigenvalues}Write the distinct eigenvalues on total complex homology as $\lambda_1,\ldots,\lambda_m$ and their even minus odd algebraic multiplicities as $c_j$. All $\lambda_j$ are nonzero. Thus
+\[
+ \sum_j c_j\lambda_j^n=0\qquad (1\le n\le m).
+\]
+The Vandermonde matrix with columns multiplied by $\lambda_j$ is invertible. Hence $c_j=0$ for every $j$, giving $\chi(M)=0$. This argument does not assume that $T$ is isotopic to the identity.
+
+\subsection{Coding at arbitrary positive and negative rates}
+\phantomsection\label{nt:exponents}Write $\Lambda=(a,-b,0,\gamma_1,\ldots,\gamma_{d-3})$ up to permutation, taking $a=\lambda_+$ and $b=\lambda_-$ unless indicated otherwise. A two-strip construction of unit width would impose an artificial lower bound on the expansion. We use a finite graph with small spectral radius to remove it.
+
+\begin{lem}\label{planar}
+There exist a smooth compactly supported planar isotopy $P_s$ from $\id$ to $P$ and an embedding $\pi_0:\Sigma\to\R^2$ with $P\pi_0=\pi_0\sigma$. In the same plane coordinates at every coded point,
+\[
+ DP=\operatorname{diag}(e^a,e^{-b}).
+\]
+The embedding satisfies \eqref{coding} with $\lambda=\min(a,b)$.
+\end{lem}
+\begin{proof}
+Use as vertices the allowed length-$m$ words and as directed edges the allowed length-$(m+1)$ words, from prefix to suffix. \phantomsection\label{nt:graph}For its adjacency matrix $B$, each $m$-edge path is determined by its first and last vertices, since together they give the entire length-$2m$ string. This holds even if that full string is absent from $\Sigma$. Thus $B^m$ has entries at most one and
+\[
+ \rho(B)^m\le\|B^m\|_\infty\le p_X(m).
+\]
+By Theorem~\ref{windows}, choose $m$ with $\rho(B)<\min(e^a,e^b)$. \phantomsection\label{nt:widths}There are strictly positive vectors $W,J$ with $BW<e^a W$ and $B^\top J<e^b J$ componentwise. For instance take $W=\sum_{n\ge0}e^{-an}B^n\mathbf1$ and use the transpose and $b$ for $J$.
+
+\leavevmode\phantomsection\label{nt:rectangles}Place disjoint rectangles of width $W_v$ and height $J_v$. To each edge $v\to w$ assign a vertical strip of full height and width $e^{-a}W_w$ in $v$, and a horizontal strip of full width and height $e^{-b}J_v$ in $w$. The two strict vector inequalities leave positive margins for all parallel strips, including at the outer sides in their short direction. Map the first strip to the second by the orientation-preserving diagonal affine map. Its derivative is as stated.
+
+These finitely many affine prescriptions extend simultaneously. Shrink the source strips about their centers to tiny copies. Move the centers to the target centers along a collision-free motion in the plane, using temporary distinct positions and moving one center at a time along paths avoiding the others. Compactness gives positive minimum separation along these paths, so the initial shrinkage can be chosen small enough. Expand in each coordinate to the dimensions of the target strip, staying inside it. Make the time schedules smooth and flat at the joins. Extend the affine velocity fields by cutoffs on slightly larger transported neighborhoods, disjoint at each time. The flow of their sum is the required compactly supported isotopy.
+
+The successive overlapping $m$-words of $x$ give a bi-infinite path. At time zero, its future fixes a unique horizontal position by nested inverse contractions $e^{-a}$, and its past fixes a unique vertical position by forward contractions $e^{-b}$. These positions form an orbit of the prescribed branches. The disjoint rectangles recover the successive vertices and hence $x$. Agreement on $[-r,r]$ fixes at least $r-m$ edges in both directions when $r\ge m$. The resulting coordinate errors are bounded by the maximal side lengths times $e^{-a(r-m)}$ and $e^{-b(r-m)}$. Enlarging the constant for the remaining $r$ proves \eqref{coding} and continuity.
+\end{proof}
+
+\begin{lem}[Transverse coordinates]\label{extra}
+In the interior of a closed $(d-1)$-disk $S$, there is a compactly supported isotopy $P_s$ with final map $P$ and an embedded copy $K$ of $\Sigma$ such that $P$ acts as the shift on $K$ and its derivative there is
+\[
+ \operatorname{diag}(e^a,e^{-b},e^{\gamma_1},\ldots,e^{\gamma_{d-3}}).
+\]
+The coding retains \eqref{coding}.
+\end{lem}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:transverse}Use coordinates $(z,y)\in\R^2\times\R^{d-3}$. Lift the planar isotopy to $(P_{s\theta(y)}z,y)$ with a compactly supported smooth cutoff $\theta=1$ near zero. Postcompose with the flow up to time $s$ of the field $\sum_j\gamma_j y_j\partial_{y_j}$ multiplied by a compactly supported smooth cutoff equal to one near $\pi_0(\Sigma)\times\{0\}$. Its time-one derivative supplies the remaining factors without cross terms there. Rescale the compact construction into the disk by a homothety. The extra steps are omitted in dimension three.
+\end{proof}
+
+\subsection{A single passage through a flow box}
+\spot{ambient}We isolate the property needed of the ambient dynamics. \phantomsection\label{nt:ambientflow}Let $\phi_t$ be a smooth flow generated by $Z$, and let $\mathcal A$ be a finite collection of singleton stationary orbits and periodic circles. Suppose every forward and backward limit set is contained in a member of $\mathcal A$. Assume a nonconstant orbit exists outside these sets.
+
+\begin{lem}\label{section}
+There is a compact transverse disk $S$ away from $\mathcal A$ such that $\phi_t(S)\cap S=\varnothing$ for every $t\ne0$.
+\end{lem}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:avoidance}Take a closed coordinate ball $W$ disjoint from $\mathcal A$. It is covered by the relatively closed sets of points whose forward trajectories avoid $\operatorname{int}W$ at all times $t\ge j$, for positive integers $j$. The cover follows by compactness and the limit assumption. Baire's theorem gives an open patch in $\operatorname{int}W$ with one common avoidance time $j$. Choose a local transverse section through a point of this patch. The flow box excludes returns to a small disk for $0<t<\delta$. The point is nonperiodic, so compactness of $[\delta,j]$ permits further shrinking to exclude all those times too. Negative returns are equivalent to positive ones with the two points exchanged.
+\end{proof}
+
+\begin{prop}[Insertion]\label{insertion}
+There is a smooth diffeomorphism isotopic to the identity whose recurrent points consist of the members of $\mathcal A$ and one copy of $\Sigma$. It acts on the circles as irrational rotations, on the stationary points as the identity, and on $\Sigma$ with spectrum $\Lambda$. Each of these sets carries exactly one ergodic invariant probability, and there are no others.
+\end{prop}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:slab}The map $(u,t)\mapsto\phi_t(u)$ on $S\times\R$ is injective by Lemma~\ref{section}. It is an embedding on every compact slab. In particular it gives coordinates on the interior of $S\times[-2,2]$, with $Z=\partial_t$ there. \phantomsection\label{nt:inserted}Put $D_*=K\times\{0\}$ inside this slab. \phantomsection\label{nt:speed}Choose $0\le\rho\le1$ smooth on $M$, vanishing exactly on $D_*$ and equal to one outside the interior of $S\times[-1,1]$. To obtain it, sum nonnegative bumps supported off $D_*$ whose positive sets cover the complement, scaling the $j$th to have $C^j$ norm at most $2^{-j}$. Rescale the sum into $[0,1]$ and interpolate with one by a cutoff equal to one near $D_*$.
+
+\leavevmode\phantomsection\label{nt:flowtime}Choose $\tau>0$ whose ratio to each circle period is irrational. \phantomsection\label{nt:vertical}Let $V$ be the time-$\tau$ map of $\rho Z$, and set
+\[
+ B(u,t)=(P_{\zeta(t)}(u),t),\qquad T=B\circ V,
+\]
+where $0\le\zeta\le1$ is smooth, supported in $(-1,1)$ and equal to one near zero. Extend $B$ by the identity. Its inverse uses $P_{\zeta(t)}^{-1}$. The two factors come with isotopies. On $D_*$, $V$ fixes every point with derivative the identity because $\rho=d\rho=0$ there. Lemma~\ref{extra} gives all the exponents except the remaining zero, which comes from $t$. The coordinate identifications and their inverses are bounded along the compact set, so the diagonal products give the asserted spectrum in the ambient metric at every point.
+
+To check recurrence, retain the injective parametrization on the whole tube $S\times\R$. This tube and its complement are invariant under both factors. Inside, $V$ solves $\dot t=\rho(u,t)$ at fixed $u$. The $t$-coordinate of $T$ strictly increases except on $D_*$. Horizontal changes stay inside $S$ and never reset time. If successive heights are bounded above, they converge. All accumulation points lie in a compact slab and have zero height increment, hence lie in $D_*$. If heights are unbounded above, after crossing the slab the orbit follows one original trajectory at times spaced by $\tau$, so its limit set lies in a member of $\mathcal A$. The same argument works backward. On the complement of the tube the map is simply $\phi_\tau$. This proves the assertion on recurrent points, since each listed set is minimal for its restricted map.
+
+Poincar\'e recurrence puts every invariant probability on this finite union. The restricted maps are uniquely ergodic. All their entropies vanish, so entropy affinity and the variational principle \cite{Wal} give $\htop(T)=0$. Choose the process with $b_q=\sqrt q$. Section~\ref{stat} gives the mixing estimate, the Koopman spectrum and the upper box dimension assertion, since the coding on $D_*$ is injective and satisfies \eqref{coding}.
+\end{proof}
+
+\subsection{Two ergodic probabilities}\label{app:two}
+To leave just one ergodic probability outside the Cantor set, we first construct a flow for which every orbit has the same forward and backward limit sets. The key is to let the increasing function be discontinuous at one point while the vector field remains smooth there.
+
+\begin{lem}\label{lem:arc}
+On every closed connected manifold $N$ of positive dimension there is a smooth vector field $Y$ with a single zero $p$. Every orbit tends to $p$ in both time directions. All derivatives of $Y$ vanish at $p$.
+\end{lem}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:circlefield}On $\R/\Z$ take $Y=\exp(-1/\sin^2(\pi x))\partial_x$ off $p=0$, setting $Y(p)=0$. Now suppose $\dim N\ge2$. \phantomsection\label{nt:segment}Choose a coordinate ball of radius one centered at $p$ and a short segment $A=[-c,c]e_1$ inside it. \phantomsection\label{nt:morse}Choose a Morse function $f$ whose critical points all lie in $A$. Indeed, a diffeomorphism can move the finitely many critical points of any Morse function to distinct prescribed points of the segment. Move them one at a time along paths avoiding the other marked points, using fields supported near the paths. The complement of finitely many points is path connected in this dimension.
+
+\leavevmode\phantomsection\label{nt:puncture}There is a diffeomorphism $F:N\setminus\{p\}\to N\setminus A$ equal to the identity outside the ball. In polar coordinates put
+\[
+ F(r\omega)=(\ell(r)\omega_1,r\omega_2,\ldots,r\omega_{\dim N}),
+ \qquad \ell(r)=r+c\beta(r),
+\]
+where $\beta$ is smooth, equal to one near zero and zero near one, and $c$ was chosen small enough that $\ell'>0$. For a point $x$ of the ball off the segment, the equation
+\[
+ x_1^2/\ell(r)^2+\sum_{i>1}x_i^2/r^2=1
+\]
+has a unique solution in $(0,1)$. The left side decreases with strictly negative derivative from a value greater than one to $|x|^2$. This also gives smoothness of the inverse.
+
+\leavevmode\phantomsection\label{nt:flatfield}The bounded function $h=f\circ F$ has no critical point off $p$. Take a locally finite smooth partition of unity $\{\eta_j\}_{j\ge1}$ with compact supports in $N\setminus\{p\}$. Extend each $\eta_j\nabla h$ by zero and choose $b_j>0$ so that its multiple by $b_j$ has $C^j$ norm at most $2^{-j}$. The sum $Y=\sum_j b_j\eta_j\nabla h$ is smooth and flat at $p$, and $dh(Y)>0$ elsewhere. Along a nonconstant orbit $h$ has finite limits in both directions. At any accumulation point off $p$, continuity of $h$ and of the flow would give the same limiting value throughout a short orbit segment, contradicting strict increase.
+\end{proof}
+
+\begin{prop}\label{prop:two}
+For every $M$ and $\Lambda$ satisfying \eqref{signs}, the realization in Theorem~\ref{classification} can have exactly two ergodic probabilities, the mixing law and a point mass at the only periodic point. If $M$ is the total space of a smooth circle bundle, the second probability can instead be the uniform law on an irrational rotation circle, with no periodic points anywhere. In both constructions all exponents of the second probability vanish.
+\end{prop}
+\begin{proof}
+For the first assertion apply Lemma~\ref{lem:arc} to $M$ and use Proposition~\ref{insertion} with $\mathcal A=\{\{p\}\}$. The derivative at $p$ is the identity.
+
+\leavevmode\phantomsection\label{nt:bundle}For a smooth circle bundle $\pi:M\to N$, apply Lemma~\ref{lem:arc} to the base. \phantomsection\label{nt:chart}Choose a bundle chart over a neighborhood $U$ of $p$, with fiber coordinate $\theta\in\R/\Z$. Lift $Y$ horizontally, using the orthogonal complement of the vertical tangent bundle for an auxiliary metric which is a product near $\pi^{-1}(p)$. \phantomsection\label{nt:fiberfield}Add the vertical field $\chi_0(x)\partial_\theta$ in the chart, where $x\in U$ and $\chi_0$ is a smooth cutoff supported in $U$ and equal to one near $p$. Extend the added field by zero. This construction needs no choice of orientation on other fibers.
+
+The flow projects to that of $Y$, so all its forward and backward limit sets lie in $\pi^{-1}(p)$. Near that fiber the field is $(Y(x),1)$ and its coordinate derivative vanishes along the fiber. On that fiber the time-$\tau$ map is rotation by $\tau$ turns, with identity derivative in the bundle coordinates. Proposition~\ref{insertion} applies with just this circle and any irrational $\tau>0$. \phantomsection\label{nt:hopf}In particular the Hopf bundle $S^3\to\mathbb{CP}^1$ gives the three-sphere example.
+\end{proof}
+
+\begin{cor}\label{cor:two-min}
+Two ergodic probabilities are necessary whenever $\chi(M)\ne0$ or $\sum_{\lambda\in\Lambda}\lambda\ne0$, counting multiplicities. Thus the two-probability constructions are optimal in these cases.
+\end{cor}
+\begin{proof}
+If $\chi(M)\ne0$, the Lefschetz argument gives a periodic orbit and hence a second ergodic probability. Suppose instead that a $C^1$ diffeomorphism has just one ergodic probability $\nu$. By ergodic decomposition it is uniquely ergodic. \phantomsection\label{nt:jacobian}Write $J_T$ for its absolute Jacobian with respect to normalized Riemannian volume $m$. Then
+\[
+ \frac1n\log J_{T^n}(x)
+ =\frac1n\sum_{j=0}^{n-1}\log J_T(T^jx)
+ \longrightarrow \int\log J_T\,d\nu
+ =\sum_{\lambda\in\Lambda}\lambda .
+\]
+The convergence is uniform, since any weak limit of empirical probabilities with lengths tending to infinity is invariant. The final equality follows by taking determinants in the multiplicative ergodic theorem. A strictly positive or strictly negative limit contradicts $\int J_{T^n}\,dm=1$.
+\end{proof}
+
+
+\begin{proof}[Completion of Theorem~\ref{classification}]
+Proposition~\ref{prop:two} handles every manifold if a fixed point is allowed. Corollary~\ref{cor:two-min} gives the lower bound on the number of ergodic probabilities.
+
+When $\chi(M)=0$, there is a nonsingular smooth vector field by the Euler characteristic criterion. By Percell and Wilson \cite[Theorem 3.1]{PW}, for $d\ge3$ it can be changed to a nonsingular smooth vector field with exactly two periodic trajectories, which contain the forward and backward limit sets of every other trajectory. The change is made in one flow box, using the plug with circles as minimal sets \cite[p.~94 and Theorem 2.5]{PW}. See also Kuperberg \cite[p.~833]{Kup}. We only need this limit property, irrespective of the size of the nonwandering set of the flow. Proposition~\ref{insertion} now gives exactly three ergodic probabilities. Each is nonatomic, excluding a periodic orbit anywhere. Conversely the Lefschetz argument gives $\chi(M)=0$ when there is no periodic point. Together with the three exponent obstructions this proves the theorem.
+\end{proof}
+
+\begin{rem}
+None of the resulting diffeomorphisms is the time-one map of a continuous flow on $M$. Otherwise the flow, commuting with $T$, would permute the finite set of ergodic $T$-invariant probabilities continuously, hence fix each of them. Each path starting on $D_*$ would then stay in that totally disconnected support and be constant, contradicting the shift dynamics. This argument does not require the flow to preserve $\nu$ in advance.
+\end{rem}
+
+
+\subsection{Three chain components on lens spaces}\label{app:lens}
+\begin{prop}\label{prop:lens}
+On every three-dimensional lens space $L(p,q)$, including $S^3$ for $p=1$, a periodic-point-free realization with three ergodic probabilities can have both the nonwandering set and the chain recurrent set equal to the union of their supports. The three supports are the chain components.
+\end{prop}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:quotient}Write $L(p,q)$ as the quotient of the unit sphere in $\mathbb C^2$ by
+$(z_1,z_2)\mapsto(\xi z_1,\xi^q z_2)$, where $\xi=e^{2\pi i/p}$ and $\gcd(p,q)=1$. The action is free. \phantomsection\label{nt:lensheight}The function $H=|z_1|^2$ descends, with critical circles at heights zero and one. In a regular chart on the quotient with $H=1/2+t$, insert $D_*=K\times\{0\}$ as in Proposition~\ref{insertion}. \phantomsection\label{nt:lensmaps}Use its horizontal map $B$ and the time-one map $V$ of $\rho\nabla H$ with $\rho\ge0$ smooth and vanishing exactly on $D_*$. \phantomsection\label{nt:rotation}The rotation
+\[
+ (z_1,z_2)\longmapsto e^{2\pi i\theta\psi(H)}(z_1,z_2)
+\]
+descends to a diffeomorphism $R$ for any irrational $\theta$ and smooth $\psi$ equal to one near the extremes and zero on all chart heights. On either quotient circle its angle in turns is $p\theta$ modulo one.
+
+For $T=R\circ B\circ V$, the increment $H\circ T-H$ is strictly positive off the three supports and zero on them. Indeed $B$ and $R$ preserve $H$ and the rate along the flow of $V$ is $\rho|\nabla H|^2$. The derivative of $V$ is the identity on $D_*$, so the prescribed exponents are unchanged. Integrating the increment puts every invariant probability on the three supports, whose restricted dynamics are minimal and uniquely ergodic with zero entropy.
+
+\leavevmode\phantomsection\label{nt:barrier}If $H(x)<H(Tx)$ choose $s$ strictly between the two values with $s\ne1/2$. The compact superlevel $\{H\ge s\}$ maps into $\{H>s\}$ with a uniform margin. A neighborhood of $x$ below $s$ therefore never returns, and every sufficiently accurate pseudo-orbit from $x$ enters this superlevel permanently. The same level barriers separate distinct supports in the downward direction. Minimality on each support completes the proof.
+\end{proof}
+
+\subsection{The noninvertible endpoint}\label{app:surface}
+\begin{prop}\label{prop:surface}
+Every closed connected surface has a smooth self-map homotopic to the identity with zero topological entropy and exactly two ergodic probabilities. One is nonatomic and satisfies \eqref{em} uniformly in the order for all H\"older exponents. The other can be a point mass at the only periodic point. On the torus and Klein bottle one can instead take an irrational rotation circle for the second law and exclude all periodic points.
+\end{prop}
+\begin{proof}
+Use the process with $b_q=\sqrt q$. We only need one horizontal coordinate. \phantomsection\label{nt:onesided}Take $\lambda=1/4$, $c_0=1/8$, $c_1=5/8$ and
+\[
+ P(x)=\sum_{j\ge0}\lambda^j c_{x_j}.
+\]
+Its range $K$ on $\Sigma$ lies in the two disjoint intervals $[c_i,c_i+\lambda]$, since $0\le P(x)\le5/6$. \phantomsection\label{nt:intervalmap}Choose a smooth map $G:\R\to\R$ equal to $(u-c_i)/\lambda$ on these intervals and to the identity outside a compact set, using disjoint cutoffs. Then $GP=P\sigma$. Agreement on $[-r,r]$ bounds the difference of the two images by $\lambda^{r+1}$, giving \eqref{coding} with rate $\log 4$. Thus the factor law $P_*X$ satisfies \eqref{em}. It gives mass $1/2$ to each interval, so mixing excludes atoms. The factor is minimal, and its topological entropy is zero. It is uniquely ergodic because the continuous averages on $K$ pull back to uniformly convergent averages on $\Sigma$.
+
+Use the flow of Lemma~\ref{lem:arc} on the surface, and take the transverse interval of Lemma~\ref{section}. For the torus or Klein bottle we can instead use the lifted flow of Proposition~\ref{prop:two} over the circle. These surfaces are the mapping tori of the identity and a reflection of the circle, respectively.
+
+\leavevmode\phantomsection\label{nt:homotopy}Repeat the construction in Proposition~\ref{insertion}, using the horizontal maps $G_s=(1-s)\id+sG$ in place of $P_s$. In transverse coordinates choose the closed interval large enough to contain $K$, $\supp(G-\id)$ and its image under $G$ in its interior. Every $G_s$ maps that interval into itself and agrees with the identity near its ends. The map therefore extends smoothly and is homotopic to the identity. On $K\times\{0\}$ it induces $G|_K$.
+
+Only forward invariance of the tube and its complement is needed here. Inside the tube the height increases strictly except on $K\times\{0\}$. An orbit with bounded heights accumulates only on this set. An orbit with unbounded heights eventually follows a single trajectory of the original flow, just as before. Thus all recurrent points belong to the two indicated supports. Recurrence and the variational principle give the claims on invariant measures and entropy.
+\end{proof}
+
+\begin{proof}[Completion of Corollary~\ref{minimum}]
+The exponent conditions require at least three dimensions for diffeomorphisms. Every closed three-manifold has Euler characteristic zero by Poincar\'e duality over $\mathbb F_2$, and Proposition~\ref{prop:lens} gives the chain components on lens spaces. Proposition~\ref{prop:surface} supplies the examples in dimension two.
+
+Finally, a continuous circle map with a mixing law without atoms already has positive topological entropy. \phantomsection\label{nt:arcs}Choose disjoint small closed arcs of positive measure about six support points, labeled in cyclic order $I_1,J_1,I_2,J_2,I_3,J_3$. For some common $n$, each $T^n I_i$ meets the interior of every $J_j$ by mixing. Its complement is empty or a connected arc avoiding the three chosen meeting points, so meets at most one $I_j$. Each image covers at least two of the $I_j$. Every finite path in this covering graph is realized by choosing preimages backward. Distinct paths on $k$ vertices give points separated at scale half the minimum distance between the $I_j$ in $kn$ iterates. The $2^{k-1}$ or more paths give entropy at least $(\log2)/n$. A connected zero-dimensional manifold is a point.
+\end{proof}
+
+
+\section{Information at exponential precision}\label{app:mass}
+We prove Theorem~\ref{th:mass}. We use the neutralized entropy theorem to count orbit segments and conditional Bowen entropy on unstable manifolds to count how often a segment is represented. Both counts are made on sets of large measure. No convergence rate in an ergodic theorem is required.
+
+\subsection{The unstable conditionals}\label{sec:plaque}
+Assume first that there is a positive Lyapunov exponent. \phantomsection\label{nt:splitting}Write $E^u$ for the direct sum of the positive spaces, $E^c$ here for the sum of \emph{all nonpositive} spaces, and $b$ for the smallest positive exponent. \phantomsection\label{nt:unstable}Let $W^u$ denote the corresponding strong unstable manifolds, with intrinsic distance $d^u$. \phantomsection\label{nt:partition}Use a measurable partition $\xi$ subordinate to $W^u$ with $\xi_m=F^{-m}\xi$ increasing in refinement. An atom lies in one unstable manifold and contains a relative neighborhood of almost every one of its points, with respect to its conditional probability. \phantomsection\label{nt:conditional}Write $\nu_y$ for the conditional probability of $\xi(y)$, which gives that atom full mass.
+
+We use two facts from Pesin and Ledrappier--Young theory, including the $C^{1+\gamma}$ case \cite{LY1,LY2,Brown,Notes}.
+\begin{itemize}
+\item \leavevmode\phantomsection\label{nt:conddim}$H_\mu(\xi_1\mid\xi)=h$. For some $a\ge0$,
+$\log\nu_y(B^u(y,r))/\log r\to a$ almost surely. Here $B^u$ is the intrinsic ball.
+\item Local unstable disks are embedded $C^1$ graphs tangent to $E^u$ at their centers. \phantomsection\label{nt:backward}For almost every $y$ there are $C_y<\infty$ and $\rho_y>0$ such that
+\[
+ d(F^{-j}y,F^{-j}v)\le C_y d^u(y,v)
+ \quad(j\ge0,\ v\in B^u(y,\rho_y)).
+\]
+Points on the same unstable manifold approach each other in intrinsic distance under negative iteration.
+\end{itemize}
+For the entropy assertion see in particular \cite[Appendix D, Theorems D.9 and D.10 and Proposition D.15]{Notes}. The conditional dimensions are those for the full unstable manifold, allowing singular conditionals and zero entropy.
+
+\begin{lem}\label{le:cond}
+For almost every $y$ and each $m\ge1$, normalized restriction of $\nu_y$ to $\xi_m(y)$ pushes forward under $F^m$ to $\nu_{F^m y}$. Moreover
+\[
+ \nu_y(\xi_m(y))=\exp(-mh+o(m)).
+\]
+
+\leavevmode\phantomsection\label{nt:tstar}For each $\delta>0$ and each prescribed loss of measure, there is a radius $t_*>0$ such that on a set with at most that loss, uniformly for all sufficiently large $m$,
+\begin{equation}\label{eq:q}
+ \nu_y\{v:\ d^u(F^i y,F^i v)<t_*,\ 0\le i<m\}\le e^{-m(h-\delta)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+The refinement $\xi_1$ is conditionally atomic since its conditional entropy is finite. The same holds for every $\xi_m$ by the chain rule. Consistency and equivariance of disintegrations give the normalized restriction assertion. Thus the negative log mass of $\xi_m(y)$ is the sum of $-\log\nu_v(\xi_1(v))$ at $v=F^i y$ for $0\le i<m$. Apply the ergodic theorem.
+
+By the conditional local entropy formula \cite[Theorems D.9 and D.10]{Notes}, the lower limit of minus the log of the mass on the left of \eqref{eq:q}, divided by $m$, tends to $h$ as $t_*\downarrow0$ for almost every $y$. Choose the radius first by monotonicity, with error $\delta/2$, then the common starting index.
+\end{proof}
+\paragraph{Choosing regular sets.}
+We spell out the uniformity used below. \phantomsection\label{nt:regularset}For any small $\delta>0$ we may work on a Borel set $E$ of arbitrarily large measure with common constants in the backward estimate, a common radius for the neighborhood in $\xi$, and
+\begin{equation}\label{eq:dim}
+ t^{a+\delta}\le\nu_y(B^u(y,t))\le t^{a-\delta}\qquad(y\in E,\ 0<t<t_0).
+\end{equation}
+We may take $E$ compact with uniform continuity of the splitting, uniformly bounded projections and uniform $C^1$ graph estimates for points of small intrinsic distance from $y$. In particular such distances are at most $C$ times the ambient ones, and in exponential coordinates the chords make arbitrarily small angles with $E^u(y)$ on choosing the radius small. These choices follow by measurability of the local disks, Lusin's theorem, a countable exhaustion by radii and bounds, and almost sure convergence. We choose versions of the disintegrations with the same probability on each atom on a common full measure set.
+
+We also need that two points of $E$ on the same $\xi$-atom which are close in ambient distance are close in the local graph. Here is one way to arrange this without imposing any global embedding condition on a leaf. \phantomsection\label{nt:graphradius}First choose a large regular set with intrinsic graph radius $4t>0$. For each $k$, consider at $y$ the $\nu_y$-mass of $v$ with $d^u(F^{-k}y,F^{-k}v)<t$. It tends to one by backward convergence. Choose one large $k$ and restrict to $y$ for which the mass exceeds $1/2$ and $F^{-k}y$ belongs to the first regular set. The loss can be made arbitrarily small. For $y,y'$ on the same atom we can use a common $v$, giving intrinsic distance below $2t$ at time $-k$. Thus
+\[
+ d^u(y,y')\le C\Lip(F)^k\Lip(F^{-1})^k d(y,y').
+\]
+This fixed constant suffices. All restrictions above can be made simultaneously. In particular we can further require \eqref{eq:q} for $y\in E$ with a common starting index.
+
+
+\leavevmode\phantomsection\label{nt:densityset}Choose $A_0\subset E$ with arbitrarily small additional loss such that
+\begin{equation}\label{eq:density}
+ \mu(E\cap B(x,t))\ge\tfrac12\mu(B(x,t))\qquad (x\in A_0,\ 0<t<t_1).
+\end{equation}
+This is differentiation of measures for small Riemannian balls, followed by restriction to a common starting scale.
+
+\subsection{Two estimates within a single description}\label{sec:compare}
+\leavevmode\phantomsection\label{nt:riemannnorm}Use the Riemannian norm $|\cdot|$ and put $P=1/\gamma$. \phantomsection\label{nt:tolerance}Fix $\epsilon>0$ small compared to $b$ when there are positive exponents. \phantomsection\label{nt:adapted}On the invariant set of regular points write $v=\sum_\lambda v_\lambda$ in the Lyapunov splitting given by the multiplicative ergodic theorem \cite{O}. Put
+\[
+ \|v\|_x=\sum_\lambda\sum_{k\in\Z}
+ e^{-\lambda k-\epsilon |k|}|D_xF^k v_\lambda|,
+ \qquad K(x)=\max_{|v|=1}\|v\|_x .
+\]
+The sums converge by regularity, $|v|\le\|v\|_x\le K(x)|v|$, and the norm on each summand changes in one step by a factor between $e^{\lambda-\epsilon}$ and $e^{\lambda+\epsilon}$. In particular $|\log K(Fx)-\log K(x)|$ is bounded, using the uniform derivative bounds on $F$ and $F^{-1}$. Also
+\begin{equation}\label{eq:temp}
+ \log K(F^k z)=o(|k|)\qquad(k\to\pm\infty)
+\end{equation}
+almost surely. Indeed the bounded increment is integrable and its forward and backward averages have limits by ergodicity. Those limits are zero by telescoping along returns to a fixed positive-measure set where $K$ is bounded. We do not assume $\log K$ integrable.
+
+\leavevmode\phantomsection\label{nt:orbitcoords}Set $x_i=F^i x$, $K_i=K(x_i)$, $A_i=D_{x_i}F$ and $v_i=\exp_{x_i}^{-1}(F^iy)$ whenever defined. In exponential coordinates the map is $A_i v+R_i(v)$, with
+\begin{equation}\label{eq:remainder}
+ \|R_i(v)\|_{x_{i+1}}\le C K_{i+1}|v|^{1+\gamma}
+ \le \zeta \|v\|_{x_i}
+ \quad\text{if }|v|\le c K_i^{-P}.
+\end{equation}
+\phantomsection\label{nt:contractionerror}Here $\zeta>0$ can be made as small as needed, then $c>0$ fixed using the bounded ratio $K_{i+1}/K_i$. Uniform $C^{1+\gamma}$ bounds in these coordinates follow from compactness. All charts are taken within a common injectivity radius.
+
+
+Take $0<\epsilon<\min(s/10,b/5)$ and put
+\begin{equation}\label{eq:long}
+ r=e^{-sn},\qquad m=\left\lceil sn/(b-2\epsilon)\right\rceil,\qquad N=n+m .
+\end{equation}
+\phantomsection\label{nt:kbound}Restrict $E$ further before choosing $A_0$ so that $K\le K_*$ there for a fixed $K_*$. \phantomsection\label{nt:projection}Write $\pi_x^u$ for projection along $E^c$.
+\begin{lem}\label{le:compare}
+Fix $\omega>0$ and $\sigma>0$. Suppose $x\in E$, $K(F^i x)\le e^{\sigma n}$ on $[0,N]$ and $d_N(x,y)\le e^{-\omega n}$, where $\sigma<\omega\min(1,\gamma)/2$. For all sufficiently large $n$,
+\begin{align}
+ d_n(x,y)&\le C(e^{2\epsilon n}d(x,y)+r),\label{eq:path}\\
+ |\pi_x^u v_0|&\le |v_0|/8+C r.\label{eq:narrow}
+\end{align}
+\end{lem}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:components}Let $f_i,g_i$ denote the adapted norms of the positive and nonpositive components of $v_i$. The error in \eqref{eq:remainder} is $o(1)(f_i+g_i)$ uniformly. \phantomsection\label{nt:cone}Fix $0<\vartheta<1/(8K_*)$. Where $f_i\ge\vartheta g_i$, the fast component grows by at least $e^{b-2\epsilon}$ and the next slow component is at most $e^\epsilon g_i+o(1)(f_i+g_i)$. This preserves the inequality for large $n$. Hence at any such index $i\le n$,
+\[
+ f_i+g_i\le(1+\vartheta^{-1}) e^{-(b-2\epsilon)(N-i)}\|v_N\|_{x_N}\le C r,
+\]
+since $\|v_N\|_{x_N}\le e^{(\sigma-\omega)n}$. At every other index all earlier indices are outside this cone, so $g_i\le e^{2\epsilon i}g_0$. At zero outside the cone, $|\pi_x^u v_0|\le f_0<\vartheta K_*|v_0|$. These alternatives give both estimates.
+\end{proof}
+
+\subsection{Orbit descriptions and returns}\label{sec:regular}
+\leavevmode\phantomsection\label{nt:timefraction}Fix a rational $0\le\theta\le1$. Write $p_n=\lfloor\theta n\rfloor$, $q_n=n-p_n$ and $x=F^{-p_n}z$. Thus the point observed at time $p_n$ is $z$. \phantomsection\label{nt:startsets}For any $\delta>0$ there are sets $S_n$ of starts, each partitioned into at most $e^{N(h+\delta)}$ Borel pieces, as follows. Points in one piece have $d_N$-distance at most $e^{-\omega n}$ for a common $\omega>0$. Equations \eqref{eq:path} and \eqref{eq:narrow} hold within the piece. For almost every $z$, eventually
+\begin{equation}\label{eq:returns}
+ z\in E,\quad x\in A_0,\quad F^nx\in E \quad\Longrightarrow\quad x\in S_n .
+\end{equation}
+
+Here are the choices. \phantomsection\label{nt:neutral}By Ben Ovadia and Rodriguez Hertz \cite[Theorem 3.4]{BR}, almost surely for either direction of time,
+\[
+ \lim_{\rho\downarrow0}\limsup_{j\to\infty}
+ -j^{-1}\log\mu\{v:\max_{0\le i\le j}d(F^{\pm i}z,F^{\pm i}v)<e^{-\rho j}\}=h.
+\]
+We used ergodicity and the local entropy formula. Including the last time or changing open balls to closed balls does not affect this iterated limit, by comparison with neighboring slopes. Dimension one, if needed, follows by adjoining an identity circle with a point mass. On a common set of arbitrarily large measure both masses are at least $e^{-j(h+\delta)}$ for one $\rho>0$ and all sufficiently large $j$. Choose this set before $E$ and include it in the requirements on $E$. A maximal disjoint family of the balls centered there has size at most $e^{j(h+\delta)}$. Doubling their radii covers the set. Assign overlaps to the first ball. From $z$ use $j=p_n$ backward and $j=q_n+m$ forward, omitting a zero length. The product of the counts is at most $e^{N(h+\delta)}$. Since each nonzero length grows linearly, the piece diameters satisfy the stated bound for some $\omega>0$.
+
+Require $z\in E$, $x\in A_0$, $F^nx\in E$, the bound on $K$ in Lemma~\ref{le:compare} for a sufficiently small $\sigma>0$, and
+$\nu_x(\xi_n(x))\le e^{-n(h-\delta)}$. \phantomsection\label{nt:returngaps}Finally, on $[0,n]$ and $[n,N]$ require successive visits to $E$ to have gaps at most $\tau n$, counting the terminal time as an extra visit. Here
+$\Lambda_*=\max(2,\Lip F,\Lip F^{-1})$ and $\tau\log\Lambda_*<\min(s,\omega)/3$.
+These conditions define $S_n$ within the descriptions. Tempering \eqref{eq:temp} gives the bound on $K$ for almost every fixed observation point eventually. The information on $\xi_n$ is a Birkhoff sum over the interval from $-p_n$ to $q_n-1$, so adding the forward and backward sums gives its asymptotic value, by Lemma~\ref{le:cond}. Positive limiting visit frequency in both directions gives maximum gaps $o(n)$ on intervals inside $[-Cn,Cn]$ for each fixed $C$. Indeed a gap comparable to $n$ would contradict subtraction of the two visit counts at its endpoints. This proves \eqref{eq:returns}.
+
+\subsection{Mass of the paths represented by one description}\label{sec:inc}
+ \leavevmode\phantomsection\label{nt:enlarged}Set
+\[
+ R=e^{3\epsilon n}r,\qquad V_s=8+4s/b+2s.
+\]
+We will prove that for all $x\in S_n$ outside sets of summable $\mu$-measure,
+\begin{equation}\label{eq:two}
+ \begin{split}
+ \mu(B_n(x,R))&\ge e^{-nh-V_s\delta n}\mu(B(x,r)),\\
+ \mu(B_n(x,r))&\le e^{-nh+V_s\delta n}\mu(B(x,3r)).
+ \end{split}
+\end{equation}
+The two exceptional sets may vary with $n$.
+
+\paragraph{How many descriptions can one path have?}
+\leavevmode\phantomsection\label{nt:endpoints}Put $T_n=F^n S_n\subset E$. Apart from a subset of $T_n$ of measure at most $C e^{-\delta n}$, every $z\in T_n$ satisfies
+\begin{equation}\label{eq:witness}
+ \nu_z(T_n\cap B^u(z,r))\ge e^{-\delta n}r^{a+\delta}.
+\end{equation}
+Indeed work in one atom of $\xi$. Take a maximal $r/2$-separated family of failures for intrinsic distance. Disjoint intrinsic balls of radius $r/5$ about those points have conditional mass at least $(r/5)^{a+\delta}$ each by \eqref{eq:dim}, so the family is finite. The balls of radius $r$ cover the failures, giving the stated bound in that atom. Integrate. Only the mass of the measurable set of failures is integrated, so no measurable selection of the families is required. All leaf ball computations can use local graph coordinates on the regular sets.
+
+\leavevmode\phantomsection\label{nt:retained}Remove the inverse images of these exceptions to obtain $S'_n$. For $x\in S'_n$, now writing $z=F^n x$ just for this count, the set in \eqref{eq:witness} restricted to the common full conditional measure subset of $\xi(z)$ meets at least
+\begin{equation}\label{eq:degrees}
+ e^{m(h-\delta)-\delta n}r^{a+\delta}
+\end{equation}
+distinct pieces after pullback by $F^n$. To see this, consider two of its points in the same atom of $\xi$ whose pullbacks share a piece. Their initial intrinsic distance is at most $2r$. Their ambient distances through time $m$ are at most $e^{-\omega n}$. At each return of the first point to $E$ the intrinsic distance becomes at most $C e^{-\omega n}$ by the local graph estimate. Indeed it is already within the graph radius, since the previous reset, or the initial $2r$, was multiplied by at most $\Lambda_*^{\tau n}$. The same calculation between returns bounds every intrinsic distance by $o(1)$. Thus one such piece costs at most $e^{-m(h-\delta)}$ in conditional mass by \eqref{eq:q}. This proves \eqref{eq:degrees}. \phantomsection\label{nt:representative}Associate $x$ to each of these pieces, taking one representative $x'$ in it with $F^nx'\in B^u(z,r)$ in the given atom. Uniform backward control gives $d_n(x,x')\le C_0 r$.
+
+\begin{lem}\label{le:union}
+Let $\mathcal X\subset S'_n$ be $R$-separated in $d_n$. Fix one piece and keep the points of $\mathcal X$ associated to it. Then
+\[
+ \sum_{x\ {\rm kept}}\mu(B(x,r))\le C r^{a-\delta}.
+\]
+\end{lem}
+\begin{proof}
+For each kept $x$ take its representative $x'$ in this piece. If two ordinary balls $B(x,r),B(w,r)$ meet, their representatives are within $(2C_0+2)r$. By \eqref{eq:path} this gives $d_n(x,w)\le C e^{2\epsilon n}r<R$ for large $n$. Thus the balls are disjoint.
+
+Intersect their union with $E$. We claim that its intersection with each atom of $\xi$ has intrinsic diameter $O(r)$. \phantomsection\label{nt:chordpoints}Take $p\in E\cap B(x,r)$ and $q\in E\cap B(w,r)$ on one atom. \phantomsection\label{nt:chords}In coordinates at $x'$ let
+\[
+ v=\exp_{x'}^{-1}w',\qquad u=\exp_{x'}^{-1}q-\exp_{x'}^{-1}p .
+\]
+Then $|v-u|\le C r$ since the two representatives are close to the corresponding points. Also $d(p,q)\le e^{-\omega n}+O(r)$ by the piece diameter at zero. The uniform estimates of Section \ref{sec:plaque} put $p,q$ on one small graph and give $d^u(p,q)\le C |u|$. By taking $n$ large enough,
+\[
+ |\pi_{x'}^u u|\ge 3|u|/4 .
+\]
+Indeed the chord in coordinates at $p$ makes a uniformly small angle with $E^u(p)$. The coordinate changes to $x'$ have derivatives uniformly close to the identification in a local frame as $d(p,x')\to0$, by smoothness on a common coordinate neighborhood. The planes are uniformly continuous on $E$ and the projections uniformly bounded there. This proves the chord estimate for large $n$, also when $x=w$.
+
+On the other hand \eqref{eq:narrow} bounds $|\pi^u_{x'}v|$ by $|v|/8+Cr$. Subtraction gives $|u|\le C'r$. The diameter claim follows. By \eqref{eq:dim} the conditional mass in the union intersected with $E$ is at most $C''r^{a-\delta}$ on each atom. Disintegrate and use disjointness and \eqref{eq:density}.
+\end{proof}
+
+Summing the lemma over the pieces and dividing by \eqref{eq:degrees} shows that for any such family,
+\begin{align*}
+ \sum_{x\in\mathcal X}\mu(B(x,r))
+ &\le C e^{N(h+\delta)}r^{a-\delta}
+        e^{-m(h-\delta)+\delta n}r^{-a-\delta}\\
+ &= C e^{nh+\delta(2n+2m+2sn)} .
+\end{align*}
+Use a maximal $R$-separated family of failures of the first line of \eqref{eq:two} in $S'_n$. Its $R$-balls in $d_n$ cover all these failures. Since $m\le 2sn/b+1$, their total mass is summable by the last display and the definition of failure. This proves the first line, including the removed exceptional sets.
+
+\subsection{How much probability can follow one path?}
+\phantomsection\label{nt:pathset}Fix a center $x$ and put $U=S_n\cap B_n(x,2r)$. If an atom of $\xi$ meets $U$ in a point $p$, its conditional mass in $B(x,3r)$ is at least $r^{a+\delta}$ by \eqref{eq:dim}. For another point $q$ of this intersection with $U$, we have
+\[
+ d^u(F^n p,F^n q)\le C r .
+\]
+To see this, at time zero use the same-atom estimate of Section \ref{sec:plaque}. At successive visits of $p$ to $E$, including time $n$, the intrinsic distance before using the graph bound is at most $4C\Lambda_*^{\tau n}r=o(1)$ from the last visit. It is therefore within the uniform local graph about $F^i p$. In that graph the ambient bound $4r$ resets the intrinsic distance to at most $4Cr$. Only $p$ needs to be regular at the intermediate visits.
+
+Consequently $F^n q$ lies in $\xi(F^n p)$ by its uniform neighborhood radius. The part of $U$ in this initial atom therefore lies in $\xi_n(p)$, and by Lemma~\ref{le:cond} its conditional probability is at most
+\[
+ \nu_p(\xi_n(p))\,\nu_{F^n p}(B^u(F^n p,2Cr))
+ \le C' e^{-n(h-\delta)}r^{a-\delta}.
+\]
+Compare the two conditional bounds and integrate to get
+\begin{equation}\label{eq:small}
+ \mu(S_n\cap B_n(x,2r))\le C''e^{-nh+(1+2s)\delta n}\mu(B(x,3r)).
+\end{equation}
+
+\begin{lem}\label{le:overlap}
+With $r=e^{-sn}$, balls in $d_n$ of radius $r$ centered on an $r/2$-separated family in $d_n$ have multiplicity at most $\exp(o(n))$, uniformly over the family. This uses only $C^1$ regularity.
+\end{lem}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:blocknorm}Fix a positive integer $l$. In coordinates at $w$ use the norm
+$\|v\|'=\max_{0\le i\le l}|D_w F^i v|$. For $|v|\le r$, Taylor approximation of each iterate in coordinates at $F^i w$ has error $o(r)$ uniformly in $w$ as $n\to\infty$ with $l$ fixed. Thus the $d_l$-ball of radius $r$ about $w$ lies in the $\|\cdot\|'$-ball of radius $2r$. \phantomsection\label{nt:coverconst}Cover this norm ball by at most $C_d$ balls of norm radius $r/16$, by comparing volumes in the norm. Within the original set each part has $d_l$-diameter less than $r/2$ for all sufficiently large $n$, by the same Taylor estimate and uniform local comparison of distance with the coordinate norm in the target charts.
+
+For a point covered by several of the given balls, apply these descriptions to their centers relative to its orbit on consecutive blocks of length $l$ with common endpoints, and one shorter final block if needed. Use the norm for the actual length on each block. No two centers can have all the same descriptions. This gives at most $C_d^{\lceil n/l\rceil}$ centers. Let $l\to\infty$ after $n$.
+\end{proof}
+
+At a failure of the second line of \eqref{eq:two}, \eqref{eq:small} gives
+$\mu(S_n\cap B_n(x,2r))\le e^{-2\delta n}\mu(B_n(x,r))$ for large $n$. Take a maximal $r/2$-separated family of such failures in $S_n$. Sum this inequality over that family. The left side bounds the mass of failures from above by coverage, and the right side is summable by Lemma \ref{le:overlap}. This completes \eqref{eq:two}.
+
+\subsection{Removing exceptional times and radii}\label{sec:freq}
+
+\begin{lem}\label{le:scaling}
+Let $x_n$ have distribution $\mu$ for each $n$, with no independence assumption. For almost every realization and every $v\ge u>0$,
+\[
+ 0\le\limsup_n\frac1n\log\frac{\mu(B(x_n,e^{-un}))}{\mu(B(x_n,e^{-vn}))}
+ \le d(v-u).
+\]
+For radii with negative logarithms $un+o(n)$ and $vn+o(n)$ the same upper bound holds, even for path-dependent choices.
+\end{lem}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:tworadii}For $0<t\le T$ sufficiently small,
+\[
+ \int\frac{\mu(B(x,T))}{\mu(B(x,t))}\,d\mu(x)
+ =\int\int_{B(y,T)}\frac{d\mu(x)}{\mu(B(x,t))}\,d\mu(y)
+ \le C(T/t)^d .
+\]
+Indeed partition $B(y,T)$ into at most $C(T/t)^d$ sets of diameter less than $t$. Each contributes at most one to the inner integral. Apply Markov's inequality and Borel--Cantelli at rational slopes, then use monotonicity and rational approximation from outside. For equal slopes the ratio of the perturbed masses has logarithm $o(n)$ by interchanging radii.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mass}]
+First assume $b$ exists. \phantomsection\label{nt:slopes}Fix a target slope $s>0$, take $0<\epsilon<\min(s/20,b/6)$, and consider the preceding argument at the two slopes
+\[
+ s_-=s-4\epsilon,\qquad s_+=s+4\epsilon .
+\]
+Take common $E,A_0$ for these choices, with $\delta>0$ fixed. There are only finitely many uniform requirements, and both sets may have arbitrarily large measure. Summability in \eqref{eq:two} applies to $x_n=F^{-p_n}z$ by invariance. By \eqref{eq:returns}, for almost every $z\in E$ the estimates at both slopes hold eventually whenever both endpoint memberships hold.
+
+If $\theta=0$, restrict $z$ also to $A_0$. \phantomsection\label{nt:goodtime}Call a time $j$ good when $F^{-p_j}z\in A_0$ and $F^{q_j}z\in E$. For almost every such $z$ the preceding and following good times $k\le n\le l$ satisfy $k,l=n+o(n)$. Here is the simultaneous return argument. \phantomsection\label{nt:repetition}Each nonconstant index map $j\mapsto p_j$ or $j\mapsto q_j$ has bounded repetition, say at most $J_\theta$. On any interval $[cn,dn]$ with fixed rational $0<c<d$, the number of failed visits for each nonconstant index is bounded by
+$J_\theta((d-c)n\mu(A_0^c)+o(n))$ by subtraction of Birkhoff sums in the appropriate direction. Constant indices are already good. Choose $\mu(A_0^c)<1/(4J_\theta)$. This leaves a good time in every such interval eventually. Take rational endpoints approaching one from either side.
+
+\spot{returnmass}\leavevmode\phantomsection\label{nt:orbitmass}Write $M_j(t)=\mu(B_j(x_j,t))$. By invariance this is the mass of the orbit ball about $z$ on $[-p_j,q_j]$, nonincreasing in $j$ for fixed $t$.
+For all large $n$,
+\begin{align*}
+ M_n(e^{-sn})
+ &\le M_k(e^{-s_- k})
+ \le e^{-kh+V_{s_-}\delta k}\mu(B(x_k,3e^{-s_- k})),\\
+ M_n(e^{-sn})
+ &\ge M_l(e^{-(s_+-3\epsilon)l})
+ \ge e^{-lh-V_{s_+}\delta l}\mu(B(x_l,e^{-s_+ l})).
+\end{align*}
+For either $j=k,l$, ordinary ball masses about $x_j$ are bounded above and below by those at $x_n$ after multiplying the radius by $\Lambda_*^{|j-n|}$ and $\Lambda_*^{-|j-n|}$ respectively. This is immediate by invariance and $|p_j-p_n|\le |j-n|$. Lemma \ref{le:scaling} therefore gives
+\[
+ \limsup_n\left|\frac1n\log\frac{\mu(B(x_n,e^{-sn}))}{M_n(e^{-sn})}-h\right|
+ \le 4d\epsilon+\delta\max(V_{s_-},V_{s_+}).
+\]
+This conclusion is independent of the chosen regular sets. Taking these of arbitrarily large measure gives the bound almost surely. Now take countable sequences $\epsilon,\delta\downarrow0$.
+
+If there are no positive exponents, $h=0$ by the Margulis--Ruelle inequality \cite[Theorem 8.6(1)]{Notes}. For these starting points $\max_{0\le i\le n}K(F^ix_n)=e^{o(n)}$ by \eqref{eq:temp}. Take $\epsilon>0$. Every point of $B(x_n,e^{-(s+3\epsilon)n})$ lies in $B_n(x_n,e^{-sn})$ for large $n$. Indeed iterate the forward estimate $\|v_{i+1}\|_{x_{i+1}}\le e^{2\epsilon}\|v_i\|_{x_i}$ from \eqref{eq:remainder}. At each step the bound $e^{2\epsilon i+o(n)-(s+3\epsilon)n}$ is smaller than $cK_i^{-P}$, validating the iteration. The reverse inclusion at radius $e^{-sn}$ is automatic. Apply Lemma \ref{le:scaling} and let $\epsilon\downarrow0$.
+
+Finally intersect over rational slopes and rational $\theta$, and use monotonicity of the path masses and Lemma \ref{le:scaling} to sandwich every real slope between neighboring rationals. For the one-sided cases apply this also to $F^{-1}$. The image of a forward orbit ball under the final iterate is the backward ball at its endpoint. Thus masses of ordinary balls at $z$ and $F^{\pm n}z$, at the same exponential radius, have log difference $o(n)$. This remains true at indices $j_n=O(n)$ with $j_n/n\to c>0$ and radii $e^{-sn+o(n)}$ by using slope $s/c$ and Lemma~\ref{le:scaling}. For $j_n=o(n)$ use the Lipschitz comparison directly. Hence the ordinary mass in the formula can always be taken at $z$.
+
+For rational $a_-,a_+\ge0$ with positive sum, take $\theta=a_-/(a_-+a_+)$ and lengths $\lfloor(a_-+a_+)n\rfloor$. The bounded rounding changes at the two ends can be absorbed by a fixed factor in radius using the Lipschitz bound. This proves \eqref{eq:main} for these lengths. Any sequences of lengths and radii in the statement are squeezed between these rational choices and neighboring slopes. The log error per $n$ from ordinary mass is at most $d$ times the slope difference in the limit by Lemma~\ref{le:scaling}. The case of two zero limits uses the ordinary ball as the other bound. This countable argument yields one full-measure set for all choices.
+\end{proof}
+
+\section{Entropy, local dimension and flows}\label{sec:implication}
+
+\begin{proof}[Proof of Theorem~\ref{rigidity}, entropy estimate]
+\leavevmode\phantomsection\label{nt:chosendim}Let $D=\ol D$ for the full sequence and $D=\ul D$ for an unbounded subsequence. In the latter case work only along its indices. Suppose the inequality fails. \phantomsection\label{nt:contradiction}Then $D>0$ and we can choose $s,\eta>0$ so that
+\[
+ sD>h+3\eta,\qquad 2\alpha s+h/2+\eta<\kappa.
+\]
+Indeed take $s$ just above $h/D$ and then $\eta$ small. Write $r=e^{-sn}$.
+
+\spot{nets}\leavevmode\phantomsection\label{nt:net}Use a maximal $r/8$-separated net $(a_i)$ and functions
+\[
+ w_i(x)=(1-2d(x,a_i)/r)_+,\qquad Q_i=w_i/\sum_jw_j,\qquad p_i=\int Q_i\,d\mu .
+\]
+The denominator is at least $3/4$. Every ball of radius $3r$ meets boundedly many supports by volume comparison. In particular $Q_i$ is bounded below by a fixed $c>0$ on $B(a_i,r/4)$. \phantomsection\label{nt:coefficients}For $|u_i|\le1$, the sum $\sum_i u_i Q_i$ has supremum norm at most one and Lipschitz constant $O(1/r)$ by considering the supports at the two arguments. Thus its $\alpha$-norm is $O(r^{-\alpha})$.
+
+\leavevmode\phantomsection\label{nt:corrmatrix}Define $A_{ij}=\int Q_i(Q_j\circ F^n)\,d\mu-p_i p_j$. The mixing estimate implies
+\begin{equation}\label{eq:l2}
+ \sum_i\left(\sum_j A_{ij}^2\right)^{1/2}\le C_1 e^{(2\alpha s-\kappa)n}.
+\end{equation}
+\phantomsection\label{nt:rowsigns}Indeed give the columns independent random signs $v_j$ and the rows the signs of $Y_i=\sum_j A_{ij}v_j$. Then $\sum_i|Y_i|$ is bounded by \eqref{em} applied to the two signed sums of cutoffs. The fourth moment satisfies $\E Y_i^4\le3(\E Y_i^2)^2$ by expansion. H\"older interpolation gives $\E|Y_i|\ge(\E Y_i^2/3)^{1/2}$, proving \eqref{eq:l2}.
+
+\leavevmode\phantomsection\label{nt:kept}Keep a pair $(i,j)$ if $p_j\le e^{-(sD-\eta)n}$ and there exists $x$ with
+\[
+ Q_i(x)Q_j(F^n x)>0,\qquad
+ \mu(B_n(x,r))\ge e^{-(h+\eta)n}\mu(B(x,r)).
+\]
+For one witness per kept pair we have $p_i\le\mu(B(x,r))$. The witness orbit balls have bounded overlap. In fact, membership of $y$ places the two net points within $2r$ of $y$ and $F^n y$ respectively, leaving only a bounded number of pairs. \phantomsection\label{nt:rowcount}If $m_i$ is the number kept in row $i$, this gives
+\[
+ \sum_i p_i m_i\le C_2 e^{(h+\eta)n}.
+\]
+\phantomsection\label{nt:weight}Let $W_n(x)$ be the sum of $Q_i(x)Q_j(F^n x)$ over the kept pairs. Rows with $m_i>e^{(h+2\eta)n}$ have total actual weight at most $C_2 e^{-\eta n}$. In the remaining rows apply Cauchy--Schwarz to just the kept entries of each row, then use \eqref{eq:l2}. Thus
+\[
+ \int W_n\,d\mu
+ \le C_2 e^{-\eta n}
+    +C_2 e^{(h+2\eta-sD)n}
+    +C_1 e^{(2\alpha s-\kappa+h/2+\eta)n}.
+\]
+All three bounds are summable. By invariance $W_n(F^{-n}z)\to0$ for almost every $z$ along the chosen sequence.
+
+On the other hand, for almost every $z$ there are infinitely many chosen indices with $\mu(B(z,r))\le e^{-(sD-\eta)n}$. For $\ul D$ this holds eventually. At a nearest net point $a_j$ we then have $p_j\le\mu(B(z,r))$ and $Q_j(z)\ge c$. By Theorem~\ref{th:mass} with moving start $x=F^{-n}z$, eventually the witness condition on the masses holds. Every pair with this $j$ and $Q_i(x)>0$ is therefore kept. It follows that $W_n(F^{-n}z)\ge c$ infinitely often, a contradiction.
+\end{proof}
+
+
+
+\begin{proof}[Completion of Theorem~\ref{rigidity}]
+Under the full estimate, if $h=0$, the estimate gives $\ol D=0$. \phantomsection\label{nt:boxdim}For $a>0$, almost every $z$ satisfies $\mu(B(z,2^{-j}))\ge2^{-ja}$ for all $j$ beyond some $j_0$. On each Borel set with common $j_0$, disjoint balls of half the separation bound a $2^{-j}$-separated family by $2^{(j+1)a}$. The set has upper box dimension at most $a$. Take a countable union over $j_0$ and intersect the results for $a=1/k$. This gives a full-measure Borel set of packing dimension zero.
+
+\leavevmode\phantomsection\label{nt:testfunction}For the bound on $\kappa$, fix a centered real Lipschitz function $g$ with positive variance, which exists for any nonatomic law. \phantomsection\label{nt:muspectrum}Put $\lambda_+=\max\Lambda_\mu$ where $\Lambda_\mu$ is the Lyapunov spectrum of $\mu$. Both signs occur by \cite[Proposition 1.3]{DK} applied in both directions. \phantomsection\label{nt:restriction}For $\epsilon>0$, on a fixed compact set $E$ of arbitrarily large measure,
+\[
+ \Lip((g\circ F^n)|_E)\le C_\epsilon e^{(\lambda_++3\epsilon)n}.
+\]
+\phantomsection\label{nt:growthrate}Indeed use the adapted norm of Appendix~\ref{sec:compare} with tolerance $\epsilon$ and $K(F^i x)\le C e^{\xi i}$ for $x\in E$, $i\ge0$, $\xi<\epsilon\gamma/2$. For points at distance at most $e^{-(\lambda_++3\epsilon)n}$ iterate \eqref{eq:remainder}. The adapted distance is at most $C e^{(\lambda_++2\epsilon)i}$ times the initial distance through step $n$, since this bound stays below $cK_i^{-1/\gamma}$ for large $n$. For larger distances use boundedness of $g$.
+
+Extend the restriction by the infimum of its values plus the Lipschitz bound times distance, clipping at $\pm\|g\|_\infty$. \phantomsection\label{nt:extension}The extension $f_n$ has $\alpha$-norm $O_\epsilon(e^{\alpha(\lambda_++3\epsilon)n})$ by interpolation with the supremum bound. Yet
+\[
+ \int f_n(g\circ F^n)\,d\mu\ge\int g^2d\mu-2\|g\|_\infty^2\mu(E^c)>0
+\]
+uniformly, by the choice of $E$. Apply \eqref{em}, let $\epsilon\downarrow0$ and repeat for the inverse.
+\end{proof}
+
+\spot{pr:flow}\begin{proof}[Proof of Corollary~\ref{flow}]
+Fix a regular point $z$ of full action rank where the orbit formula holds. \phantomsection\label{nt:flowslopes}Take $0<a_-<1/\lambda_-$ and $0<a_+<1/\lambda_+$. For every sufficiently small $\sigma>0$, all points of $B(z,e^{-n})$ remain within $\tfrac13 e^{-\sigma n}$ of the orbit of $z$ at times from $-\lfloor a_-n\rfloor$ to $\lfloor a_+n\rfloor$. Indeed the preceding adapted norm calculation in both directions applies with $a_\pm(\lambda_\pm+3\epsilon)<1$ and $\sigma$ smaller than the two remaining margins.
+
+For $|t|\le c e^{-\sigma n}$ the images of this ball by the action $S_t$ all lie inside the orbit ball of radius $e^{-\sigma n}$ on the same interval. This follows by commutation and the uniform bound $d(S_t w,w)\le C|t|$. The map $t\mapsto S_tz$ is locally bi-Lipschitz by the rank assumption, and the maps $S_t$ have a common Lipschitz bound there. \phantomsection\label{nt:translates}A grid of mesh $C_z e^{-n}$ therefore gives at least $c_z e^{k(1-\sigma)n}$ disjoint images for suitable constants. They have equal mass. Theorem~\ref{th:mass} now gives
+\[
+ c_z e^{k(1-\sigma)n}\mu(B(z,e^{-n}))
+ \le e^{-(a_-+a_+)nh+o(n)}\mu(B(z,e^{-\sigma n}))
+ \le e^{-(a_-+a_+)nh+o(n)}.
+\]
+Let $\sigma\downarrow0$ and then increase $a_\pm$ to their endpoints. Consecutive radii give the same lower bound at every scale. The function $D\mapsto \kappa D/(2\alpha+D/2)$ is strictly increasing. For a flow the stationary set has zero measure, since it is invariant and the mixing time-one map cannot act as the identity on a nonatomic probability of full mass. Thus $k=1$, $h>0$ and the last inequality of the corollary is strict.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{BR} S. Ben Ovadia and F. Rodriguez-Hertz.
+\emph{Neutralized local entropy and dimension bounds for invariant measures}.
+Int. Math. Res. Not. IMRN 2024, no.~11, 9469--9481.
+\doi{10.1093/imrn/rnae047}. Theorem 3.4 in \href{https://arxiv.org/pdf/2302.10874v2}{arXiv:2302.10874v2}.
+\bibitem{Brown} A. Brown, \emph{Smoothness of stable holonomies inside center-stable manifolds and the $C^2$ hypothesis in Pugh--Shub and Ledrappier--Young theory}, \href{https://arxiv.org/abs/1608.05886}{arXiv:1608.05886}.
+\bibitem{Notes} A. W. Brown, S. Alvarez, D. Malicet, D. Obata, M. Rold\'an, B. Santiago and M. Triestino,
+\emph{Entropy, Lyapunov exponents, and rigidity of group actions},
+\href{https://arxiv.org/abs/1809.09192}{arXiv:1809.09192}. See Section 8 and Appendix D.
+\bibitem{DK} D. Dolgopyat, A. Kanigowski and F. Rodriguez Hertz.
+\emph{Exponential mixing implies Bernoulli}. Ann. of Math. (2) 199 (2024), 1225--1292.
+\doi{10.4007/annals.2024.199.3.5}. See Proposition 1.3 and Question 1.4 on p.~2 of the \href{https://www.math.umd.edu/~dolgop/expBern63.pdf#page=2}{authors' manuscript}.
+\bibitem{DQ} C. Dong and Q. Qiao, \emph{On $r$-neutralized entropy: entropy formula and existence of measures attaining the supremum}, \href{https://arxiv.org/abs/2408.02397}{arXiv:2408.02397}.
+\bibitem{Fl} L. Flaminio. \emph{Mixing $k$-fold independent processes of zero entropy}.
+Proc. Amer. Math. Soc. 118 (1993), 1263--1269. \doi{10.1090/S0002-9939-1993-1154245-2}.
+\bibitem{HL} A. E. Holroyd and T. M. Liggett.
+\emph{Finitely dependent coloring}. Forum Math. Pi 4 (2016), e9.
+\doi{10.1017/fmp.2016.7}. See also \arlink{1403.2448}{}.
+\bibitem{Kat} A. Katok. \emph{Lyapunov exponents, entropy and periodic orbits for diffeomorphisms}.
+Publ. Math. IHES 51 (1980), 137--173. \doi{10.1007/BF02684777}.
+\bibitem{Kup} K. Kuperberg. \emph{Counterexamples to the Seifert conjecture}. Doc. Math., Extra Volume ICM 1998, II, 831--840. \href{https://ems.press/content/book-chapter-files/27209?nt=1#page=3}{Theorem 2 and discussion}.
+\bibitem{LY1} F. Ledrappier and L.-S. Young, \emph{The metric entropy of diffeomorphisms. Part I. Characterization of measures satisfying Pesin's entropy formula}, Annals of Mathematics \textbf{122} (1985), 509--539. \href{https://doi.org/10.2307/1971328}{doi:10.2307/1971328}.
+\bibitem{LY2} F. Ledrappier and L.-S. Young, \emph{The metric entropy of diffeomorphisms. Part II. Relations between entropy, exponents and dimension}, Annals of Mathematics \textbf{122} (1985), 540--574. \href{https://doi.org/10.2307/1971329}{doi:10.2307/1971329}.
+\bibitem{O} V. I. Oseledets. \emph{A multiplicative ergodic theorem. Characteristic Lyapunov exponents of dynamical systems}. Trans. Moscow Math. Soc. 19 (1968), 197--231.
+\bibitem{PS} J. Paik and Y. Shmalo.
+\emph{Independent windows at zero entropy and the rate of exponential mixing}. December 2026.
+\doi{10.5281/zenodo.25178048}. See the \href{https://github.com/yspennstate/independent-windows-at-zero-entropy/blob/5914f63b63203adad09ea71a3a99dbb2d1ae4428/independent-windows-at-zero-entropy.tex}{source at revision 5914f63b6320}, especially Open Problems 1, 3 and 4.
+\bibitem{PW} P. B. Percell and F. W. Wilson, Jr.
+\emph{Plugging flows}. Trans. Amer. Math. Soc. 233 (1977), 93--103. \doi{10.2307/1997824}. See Theorems 2.5 and 3.1, pp.~97--99.
+\bibitem{Shearer} J. B. Shearer. \emph{On a problem of Spencer}. Combinatorica 5 (1985), 241--245. \doi{10.1007/BF02579368}.
+\bibitem{ScottSokal} A. D. Scott and A. D. Sokal. \emph{The repulsive lattice gas, the independent-set polynomial, and the Lov\'asz local lemma}. J. Stat. Phys. 118 (2005), 1151--1261. \doi{10.1007/s10955-004-2055-4}.
+\bibitem{Framework} Y. Shmalo. \emph{Brain Framework}. \href{https://github.com/yspennstate/brain-framework-public}{Public software repository}, 2026.
+\bibitem{MathPaper} Y. Shmalo. \emph{Math Brain, shared, auditable memory for multi-agent mathematical research}. \href{https://github.com/yspennstate/math-brain-shared-auditable-memory}{Project paper}, 2026.
+\bibitem{Brain} Y. Shmalo. \emph{Math Brain}. \href{https://github.com/yspennstate/math-brain-public}{Public snapshot, code and tests}, 2026.
+\bibitem{Wal} P. Walters. \emph{An Introduction to Ergodic Theory}. Grad. Texts in Math. 79, Springer, 1982, Chapter 8.
+\end{thebibliography}
+\clearpage
+\section*{Table of notation}\phantomsection\label{notations}
+The section number links to the section or appendix where the symbol is used, and the page number links to the sentence or display that introduces it. A letter with several meanings has one row for each. The rows follow the order of the paper within each group.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{.234\linewidth}p{.526\linewidth}p{.095\linewidth}p{.083\linewidth}@{}}
+\toprule Symbol&Meaning&Section&Defined\\\midrule\endfirsthead
+\toprule Symbol&Meaning&Section&Defined\\\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{4}{@{}l}{\emph{Maps, measures and rates}}\\*
+$K$, $u$, $t(x)$ & Coded Cantor set in a cross-section, a point of the section, and height in the flow box. & \ref{intro} & \hyperref[nt:height]{p.~\pageref*{nt:height}}\\\addlinespace[2.6pt]
+$P$ & Horizontal map that acts as the shift on $K$. & \ref{intro} & \hyperref[nt:horizontal]{p.~\pageref*{nt:horizontal}}\\\addlinespace[2.6pt]
+$d(x,y)$ & Riemannian distance between two points of a manifold. & \ref{defs} & \hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}\\\addlinespace[2.6pt]
+$\log$ & Natural logarithm, unless a base is written. & \ref{defs} & \hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}\\\addlinespace[2.6pt]
+$\alpha$, $[f]_\alpha$ & H\"older exponent in $(0,1]$ and H\"older seminorm. & \ref{defs} & \hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}\\\addlinespace[2.6pt]
+$\Vert f\Vert_\infty$, $\Vert f\Vert_\alpha$ & Supremum norm, and the sum of the supremum norm and the seminorm. & \ref{defs} & \hyperref[nt:conventions]{p.~\pageref*{nt:conventions}}\\\addlinespace[2.6pt]
+$T$, $\nu$ & Map and the probability it preserves. In the realization $\nu$ is the mixing law. & \ref{defs} & \hyperref[mixdef]{p.~\pageref*{mixdef}}\\\addlinespace[2.6pt]
+$q$, $f_j$, $n_j$ & Order of the mixing estimate, test functions and observation times. & \ref{defs} & \hyperref[mixdef]{p.~\pageref*{mixdef}}\\\addlinespace[2.6pt]
+$L$ & Smallest distance between two of the observation times. & \ref{defs} & \hyperref[em]{p.~\pageref*{em}}\\\addlinespace[2.6pt]
+$c_\alpha$, $C_\alpha$ & Exponential rate and multiplicative constant for exponent $\alpha$. & \ref{defs} & \hyperref[em]{p.~\pageref*{em}}\\\addlinespace[2.6pt]
+Uniformly in the order & The same positive constants serve every order $q$. & \ref{defs} & \hyperref[nt:uniform]{p.~\pageref*{nt:uniform}}\\\addlinespace[2.6pt]
+$M$, $d$ & Closed connected manifold and its dimension. & \ref{defs} & \hyperref[classification]{p.~\pageref*{classification}}\\\addlinespace[2.6pt]
+$\Lambda$ & Prescribed Lyapunov spectrum, a multiset of $d$ real numbers. & \ref{defs} & \hyperref[classification]{p.~\pageref*{classification}}\\\addlinespace[2.6pt]
+$\htop(T)$ & Topological entropy. & \ref{defs} & \hyperref[classification]{p.~\pageref*{classification}}\\\addlinespace[2.6pt]
+$C^\infty$ & Infinitely differentiable. & \ref{defs} & \hyperref[classification]{p.~\pageref*{classification}}\\\addlinespace[2.6pt]
+Koopman operator & Composition with $T$ on square integrable functions, here those of mean zero. & \ref{defs} & \hyperref[nt:koopman]{p.~\pageref*{nt:koopman}}\\\addlinespace[2.6pt]
+$\chi(M)$ & Euler characteristic. & \ref{defs} & \hyperref[nt:euler]{p.~\pageref*{nt:euler}}\\\addlinespace[2.6pt]
+$C^{1+\gamma}$ & Continuously differentiable with $\gamma$-H\"older derivative. & \ref{defs} & \hyperref[nt:regularity]{p.~\pageref*{nt:regularity}}\\\addlinespace[2.6pt]
+$\mathbb F_2$ & Field with two elements. & \ref{defs} & \hyperref[nt:ftwo]{p.~\pageref*{nt:ftwo}}\\\addlinespace[2.6pt]
+$F$, $\gamma$, $\mu$ & Diffeomorphism, H\"older exponent of its derivative, and an ergodic invariant probability. & \ref{dim} & \hyperref[nt:diffeo]{p.~\pageref*{nt:diffeo}}\\\addlinespace[2.6pt]
+$h$, $h_\mu(F)$ & Metric entropy of $F$ for $\mu$. & \ref{dim} & \hyperref[nt:entropy]{p.~\pageref*{nt:entropy}}\\\addlinespace[2.6pt]
+$\ol D$, $\ul D$ & Almost sure upper and lower local dimensions of $\mu$. & \ref{dim} & \hyperref[nt:localdim]{p.~\pageref*{nt:localdim}}\\\addlinespace[2.6pt]
+$B(z,r)$, $r$ & Open ball about $z$ and its radius. & \ref{dim} & \hyperref[nt:localdim]{p.~\pageref*{nt:localdim}}\\\addlinespace[2.6pt]
+$O(\cdot)$ & At most a constant times the argument. Subscripts, as in $O_p$ or $O_{A,\tau}$, name what the constant may depend on. & \ref{dim} & \hyperref[nt:mesh]{p.~\pageref*{nt:mesh}}\\\addlinespace[2.6pt]
+$\kappa$ & Rate in the two-point mixing estimate for $\mu$. & \ref{dim} & \hyperref[rigidity]{p.~\pageref*{rigidity}}\\\addlinespace[2.6pt]
+$\lambda_+$, $\lambda_-$ & Largest exponent of $\mu$, and the absolute value of the smallest exponent. & \ref{dim} & \hyperref[nt:extremes]{p.~\pageref*{nt:extremes}}\\\addlinespace[2.6pt]
+$S_t$, $k$ & Action commuting with $F$, and its rank. & \ref{dim} & \hyperref[flow]{p.~\pageref*{flow}}\\\addlinespace[2.6pt]
+$\R$, $\R^k$ & Real numbers, and the additive group of real $k$-tuples. & \ref{dim} & \hyperref[flow]{p.~\pageref*{flow}}\\\addlinespace[2.6pt]
+$C^1$ & Continuously differentiable. & \ref{dim} & \hyperref[flow]{p.~\pageref*{flow}}\\\addlinespace[2.6pt]
+$L_*$ & Sum $\lambda_+^{-1}+\lambda_-^{-1}$ of the inverse magnitudes of the extreme exponents. & \ref{dim} & \hyperref[nt:inverse]{p.~\pageref*{nt:inverse}}\\\addlinespace[2.6pt]
+\multicolumn{4}{@{}l}{\emph{Words, windows and the coding}}\\*
+$\sigma$, $\{0,1\}^{\Z}$, $\Z$ & Left shift, the space of two-sided binary sequences, and the integers. & \ref{ind} & \hyperref[nt:shift]{p.~\pageref*{nt:shift}}\\\addlinespace[2.6pt]
+$Y$, $p_Y(n)$ & Stationary binary law and its number of words of length $n$ with positive probability. & \ref{ind} & \hyperref[nt:wordcount]{p.~\pageref*{nt:wordcount}}\\\addlinespace[2.6pt]
+$h(Y)$ & Exponential growth rate of $p_Y(n)$, the topological entropy of the support. & \ref{ind} & \hyperref[nt:supportentropy]{p.~\pageref*{nt:supportentropy}}\\\addlinespace[2.6pt]
+Gap & Number of omitted sites between two disjoint integer intervals. & \ref{ind} & \hyperref[nt:gapword]{p.~\pageref*{nt:gapword}}\\\addlinespace[2.6pt]
+$A$ & Gap coefficient, the required ratio of the gap to the window length. & \ref{ind} & \hyperref[nt:window]{p.~\pageref*{nt:window}}\\\addlinespace[2.6pt]
+$b_q$, $q$, $m$ & Least gap allowed at order $q$, the number of windows, and the bound on their lengths. & \ref{ind} & \hyperref[nt:window]{p.~\pageref*{nt:window}}\\\addlinespace[2.6pt]
+Window property & Joint independence of the words on $q$ intervals of length at most $m$ when all gaps are at least $\max\{Am,b_q\}$. & \ref{ind} & \hyperref[win]{p.~\pageref*{win}}\\\addlinespace[2.6pt]
+$X$, $\Sigma$ & Constructed stationary binary law and its support, a Cantor subshift. & \ref{ind} & \hyperref[windows]{p.~\pageref*{windows}}\\\addlinespace[2.6pt]
+$Q$ & Number of distinct sites on which the bits are required to be independent and fair. & \ref{ind} & \hyperref[windows]{p.~\pageref*{windows}}\\\addlinespace[2.6pt]
+Strictly ergodic & Minimal and uniquely ergodic. & \ref{ind} & \hyperref[nt:strict]{p.~\pageref*{nt:strict}}\\\addlinespace[2.6pt]
+$H_\infty(Y,r)$, $H(Y,r)$, $r$ & Min-entropy and Shannon entropy of a random word, and the length of the word. & \ref{words} & \hyperref[nt:minentropy]{p.~\pageref*{nt:minentropy}}\\\addlinespace[2.6pt]
+$\vert w\vert$ & Length of the word $w$. For a finite set, $\vert F\vert$ is the number of elements. & \ref{words} & \hyperref[nt:minentropy]{p.~\pageref*{nt:minentropy}}\\\addlinespace[2.6pt]
+$\tau$ & Parameter of the order threshold $b_q=q^{1/\tau}$. & \ref{words} & \hyperref[wordthm]{p.~\pageref*{wordthm}}\\\addlinespace[2.6pt]
+$P$, $f(r)$ & Power of the logarithm, and the comparison function $r/(\log r)^P$. & \ref{words} & \hyperref[wordthm]{p.~\pageref*{wordthm}}\\\addlinespace[2.6pt]
+$c_Y$ & Positive constant, depending on the law, in the lower bound for the min-entropy. & \ref{words} & \hyperref[nt:lowerconst]{p.~\pageref*{nt:lowerconst}}\\\addlinespace[2.6pt]
+$\asymp$ & Each side is at most a constant times the other. & \ref{words} & \hyperref[nt:comparable]{p.~\pageref*{nt:comparable}}\\\addlinespace[2.6pt]
+$\simeq$ & Approximately equal, used only in the heuristic count. & \ref{words} & \hyperref[nt:simeq]{p.~\pageref*{nt:simeq}}\\\addlinespace[2.6pt]
+$\lambda_+$, $\lambda_-$, $\lambda$ & Extreme magnitudes $\max\Lambda$ and $-\min\Lambda$ of the prescribed spectrum, and the smaller of the two. & \ref{ratefront} & \hyperref[nt:minrate]{p.~\pageref*{nt:minrate}}\\\addlinespace[2.6pt]
+$\pi$, $\pi_*X$ & Coding, a continuous map from $\Sigma$ to $M$ that carries the shift to $T$, and the image law. & \ref{ratefront} & \hyperref[nt:coding]{p.~\pageref*{nt:coding}}\\\addlinespace[2.6pt]
+$x_{[-r,r]}$, $r$ & Coordinates of $x$ from $-r$ to $r$, and the number of coordinates on each side of zero. & \ref{ratefront} & \hyperref[coding]{p.~\pageref*{coding}}\\\addlinespace[2.6pt]
+$C$ & Positive constant, which may change from one estimate to the next. & \ref{ratefront} & \hyperref[coding]{p.~\pageref*{coding}}\\\addlinespace[2.6pt]
+$K$, $N(K,r)$ & Support of $\nu$, and the least number of open $r$-balls that cover it. & \ref{ratefront} & \hyperref[gauge]{p.~\pageref*{gauge}}\\\addlinespace[2.6pt]
+$\supp\nu$ & Closed support of a probability. & \ref{ratefront} & \hyperref[gauge]{p.~\pageref*{gauge}}\\\addlinespace[2.6pt]
+$P$, $g_P(r)$ & Prescribed power, and the growth function for the size of the support. & \ref{ratefront} & \hyperref[gauge]{p.~\pageref*{gauge}}\\\addlinespace[2.6pt]
+$f$, $\sigma_f$, $\sigma_f^2$ & Centered real H\"older function, and the standard deviation and variance per step of its sums. & \ref{statfront} & \hyperref[clt]{p.~\pageref*{clt}}\\\addlinespace[2.6pt]
+$C[0,1]$ & Continuous functions on the unit interval. & \ref{statfront} & \hyperref[clt]{p.~\pageref*{clt}}\\\addlinespace[2.6pt]
+\multicolumn{4}{@{}l}{\emph{Models and finite checks}}\\*
+$S^3$, $\mathbb C^2$ & Unit sphere in two complex dimensions, and the space that contains it. & \ref{model} & \hyperref[nt:sphere]{p.~\pageref*{nt:sphere}}\\\addlinespace[2.6pt]
+$z$, $w$, $t$ & Affine coordinate on the base sphere, the coordinate $1/z$ at infinity, and time. & \ref{model} & \hyperref[nt:affine]{p.~\pageref*{nt:affine}}\\\addlinespace[2.6pt]
+$B$, $\rho(B)$, $m$ & Adjacency matrix of overlapping words, its spectral radius, and the word length. & \ref{model} & \hyperref[nt:adjacency]{p.~\pageref*{nt:adjacency}}\\\addlinespace[2.6pt]
+$o(\cdot)$ & Quantity whose ratio to the argument tends to zero. & \ref{model} & \hyperref[nt:adjacency]{p.~\pageref*{nt:adjacency}}\\\addlinespace[2.6pt]
+$H$, $z_1$ & Height $\vert z_1\vert^2$ on the three-sphere, and the first complex coordinate. & \ref{model} & \hyperref[nt:levelheight]{p.~\pageref*{nt:levelheight}}\\\addlinespace[2.6pt]
+$B_{[-p,q]}(z,r)$, $p$, $q$ & Points that stay within $r$ of the orbit of $z$ from time $-p$ to time $q$. & \ref{precision} & \hyperref[nt:orbitball]{p.~\pageref*{nt:orbitball}}\\\addlinespace[2.6pt]
+$F^i$ & Iterate of $F$. Negative powers are iterates of the inverse. & \ref{precision} & \hyperref[nt:orbitball]{p.~\pageref*{nt:orbitball}}\\\addlinespace[2.6pt]
+$d_n(x,y)$, $B_n(x,r)$ & Largest distance between two orbits from time $0$ to $n$, and the forward orbit ball. & \ref{precision} & \hyperref[nt:orbitmetric]{p.~\pageref*{nt:orbitmetric}}\\\addlinespace[2.6pt]
+$p_n$, $q_n$, $a_-$, $a_+$ & Lengths of the past and future segments, and their limits after division by $n$. & \ref{precision} & \hyperref[th:mass]{p.~\pageref*{th:mass}}\\\addlinespace[2.6pt]
+$s$, $r_n$ & Exponential precision, and the observation radius $e^{-sn+o(n)}$. & \ref{precision} & \hyperref[th:mass]{p.~\pageref*{th:mass}}\\\addlinespace[2.6pt]
+$U_i$ & Independent fair bits in the small linear example. & \ref{finite} & \hyperref[nt:finitebits]{p.~\pageref*{nt:finitebits}}\\\addlinespace[2.6pt]
+\multicolumn{4}{@{}l}{\emph{The process with independent windows (Appendix A)}}\\*
+$k$ & Dependence range. Restrictions to sets at distance greater than $k$ are independent. & \ref{sym} & \hyperref[nt:kdep]{p.~\pageref*{nt:kdep}}\\\addlinespace[2.6pt]
+$s$ & Dyadic scale of a set of markers, with gaps between $s$ and $4s$. & \ref{sym} & \hyperref[markers]{p.~\pageref*{markers}}\\\addlinespace[2.6pt]
+$w$, $\ell$, $\varepsilon$ & Word treated at one stage, its length, and the tolerance. & \ref{sym} & \hyperref[nt:stage]{p.~\pageref*{nt:stage}}\\\addlinespace[2.6pt]
+$[w]$, $\one_{[w]}$, $g$ & Cylinder of $w$ starting at zero, its indicator, and the centered indicator. & \ref{sym} & \hyperref[nt:centered]{p.~\pageref*{nt:centered}}\\\addlinespace[2.6pt]
+$\Sigma_Y$, $D$ & Support of $Y$, and the worst limiting discrepancy in the frequency of $w$. & \ref{sym} & \hyperref[nt:discrepancy]{p.~\pageref*{nt:discrepancy}}\\\addlinespace[2.6pt]
+$D(Y,w)$ & The same discrepancy with the law and the word displayed. & \ref{sym} & \hyperref[nt:discname]{p.~\pageref*{nt:discname}}\\\addlinespace[2.6pt]
+$R$, $Y'$ & Length up to which interval laws are preserved, and the new law. & \ref{sym} & \hyperref[step]{p.~\pageref*{step}}\\\addlinespace[2.6pt]
+$L$ & Number of starting sites tested in a chunk. & \ref{sym} & \hyperref[nt:starts]{p.~\pageref*{nt:starts}}\\\addlinespace[2.6pt]
+$s_0$ & Distance between the starts of consecutive chunks. & \ref{sym} & \hyperref[nt:spacing]{p.~\pageref*{nt:spacing}}\\\addlinespace[2.6pt]
+$h$ & Support entropy $h(Y)$ of the old law. & \ref{sym} & \hyperref[nt:oldentropy]{p.~\pageref*{nt:oldentropy}}\\\addlinespace[2.6pt]
+$u$ & Length of a chunk. & \ref{sym} & \hyperref[nt:chunklength]{p.~\pageref*{nt:chunklength}}\\\addlinespace[2.6pt]
+$N$, $n$, $a$ & Marker scale, the length of a tile, and its left endpoint. & \ref{sym} & \hyperref[nt:tile]{p.~\pageref*{nt:tile}}\\\addlinespace[2.6pt]
+Tile & Interval between consecutive markers. & \ref{sym} & \hyperref[nt:tile]{p.~\pageref*{nt:tile}}\\\addlinespace[2.6pt]
+$M$ & Number of chunks in a tile. & \ref{sym} & \hyperref[nt:chunks]{p.~\pageref*{nt:chunks}}\\\addlinespace[2.6pt]
+Chunk, buffer & Tested interval of length $u$ inside a tile, and the sites left free at the ends of the tile. & \ref{sym} & \hyperref[nt:chunks]{p.~\pageref*{nt:chunks}}\\\addlinespace[2.6pt]
+$\lfloor\cdot\rfloor$, $\lceil\cdot\rceil$ & Rounding down and rounding up to an integer. & \ref{sym} & \hyperref[nt:chunks]{p.~\pageref*{nt:chunks}}\\\addlinespace[2.6pt]
+Bad chunk & Chunk whose average of $g$ over its $L$ starts exceeds $\varepsilon$ in absolute value. & \ref{sym} & \hyperref[nt:bad]{p.~\pageref*{nt:bad}}\\\addlinespace[2.6pt]
+$p$ & Probability that a chunk is bad under the old law. & \ref{sym} & \hyperref[nt:bad]{p.~\pageref*{nt:bad}}\\\addlinespace[2.6pt]
+$J$, $P_j$, $t$ & Number of bad chunks, its distribution, and the degree through which moments are kept. & \ref{sym} & \hyperref[nt:count]{p.~\pageref*{nt:count}}\\\addlinespace[2.6pt]
+$\Prob$ & Probability of an event. & \ref{sym} & \hyperref[nt:count]{p.~\pageref*{nt:count}}\\\addlinespace[2.6pt]
+$\lambda_i(j)$ & Coefficients of polynomial interpolation at $0,\ldots,t$. & \ref{sym} & \hyperref[nt:interp]{p.~\pageref*{nt:interp}}\\\addlinespace[2.6pt]
+$\widetilde P$ & Corrected distribution of the number of bad chunks. & \ref{sym} & \hyperref[nt:corrected]{p.~\pageref*{nt:corrected}}\\\addlinespace[2.6pt]
+$\E$, $r$ & Expectation, with the law as a subscript, and a number of specified indicators. & \ref{sym} & \hyperref[nt:expect]{p.~\pageref*{nt:expect}}\\\addlinespace[2.6pt]
+$V$ & Vector of the words on the chunks of one tile. & \ref{sym} & \hyperref[nt:vector]{p.~\pageref*{nt:vector}}\\\addlinespace[2.6pt]
+$F_n(V)$ & Density of the reduced law of the chunks in a tile of length $n$. & \ref{sym} & \hyperref[nt:density]{p.~\pageref*{nt:density}}\\\addlinespace[2.6pt]
+$I$, $V_I$ & Set of at most $t$ chunks, and the words on them. & \ref{sym} & \hyperref[nt:subset]{p.~\pageref*{nt:subset}}\\\addlinespace[2.6pt]
+$E$, $G$ & Finite set of observed sites, and a bounded function of the letters there. & \ref{sym} & \hyperref[nt:newlaw]{p.~\pageref*{nt:newlaw}}\\\addlinespace[2.6pt]
+$B$, $\mathcal T(E)$ & A tile, and the set of tiles with a chunk within $k$ of $E$. & \ref{sym} & \hyperref[glue]{p.~\pageref*{glue}}\\\addlinespace[2.6pt]
+$d$ & Smallest gap between the observed intervals. & \ref{sym} & \hyperref[nt:gap]{p.~\pageref*{nt:gap}}\\\addlinespace[2.6pt]
+$v$ & Number of observed intervals that meet a given tile. & \ref{sym} & \hyperref[nt:meeting]{p.~\pageref*{nt:meeting}}\\\addlinespace[2.6pt]
+$r$, $H_{\rm b}$ & Length of a word being counted, and the binary entropy function in nats. & \ref{sym} & \hyperref[nt:wordlength]{p.~\pageref*{nt:wordlength}}\\\addlinespace[2.6pt]
+$i$, $\varepsilon_i$ & Stage of the construction and its tolerance. & \ref{sym} & \hyperref[nt:stageindex]{p.~\pageref*{nt:stageindex}}\\\addlinespace[2.6pt]
+\multicolumn{4}{@{}l}{\emph{Exact word complexity (Appendix A.3 and A.4)}}\\*
+$m_i$, $d_i$, $q_i$ & Lengths, gaps and numbers of packed words in the lower bound. & \ref{sharp-word} & \hyperref[nt:packing]{p.~\pageref*{nt:packing}}\\\addlinespace[2.6pt]
+$h_r$ & Min-entropy $H_\infty(Y,r)$ of a word of length $r$. & \ref{sharp-word} & \hyperref[nt:wordinfo]{p.~\pageref*{nt:wordinfo}}\\\addlinespace[2.6pt]
+$\rho$ & Limiting fraction $1/(A+1)$ of the sites used by the packing. & \ref{sharp-word} & \hyperref[nt:fraction]{p.~\pageref*{nt:fraction}}\\\addlinespace[2.6pt]
+$\delta$ & Slack in the count of selected strings. & \ref{sharp-word} & \hyperref[filter]{p.~\pageref*{filter}}\\\addlinespace[2.6pt]
+$D$, $S$, $b$ & Number of seeds used by an output, strings per output, and bits per string. & \ref{sharp-word} & \hyperref[filter]{p.~\pageref*{filter}}\\\addlinespace[2.6pt]
+$T$ & Bound on the prefixes examined, $\lceil D/\delta\rceil$. & \ref{sharp-word} & \hyperref[filter]{p.~\pageref*{filter}}\\\addlinespace[2.6pt]
+$h$ & Number of bits in a seed. & \ref{sharp-word} & \hyperref[nt:seedlength]{p.~\pageref*{nt:seedlength}}\\\addlinespace[2.6pt]
+$C_a$ & Binary matrices applied to the seeds, $0\le a<D$. & \ref{sharp-word} & \hyperref[nt:matrices]{p.~\pageref*{nt:matrices}}\\\addlinespace[2.6pt]
+$U_j$, $Z_j$ & Independent uniform seeds, and the output vectors. & \ref{sharp-word} & \hyperref[nt:seeds]{p.~\pageref*{nt:seeds}}\\\addlinespace[2.6pt]
+$B$ & Number of consecutive cells in the selection condition. & \ref{sharp-word} & \hyperref[sparsedemand]{p.~\pageref*{sparsedemand}}\\\addlinespace[2.6pt]
+$v_j$ & Coefficient vectors of a linear relation among the selected bits. & \ref{sharp-word} & \hyperref[nt:relation]{p.~\pageref*{nt:relation}}\\\addlinespace[2.6pt]
+$v_{r-a}^{\mathsf T}$ & Transposed vector. & \ref{sharp-word} & \hyperref[checkseed]{p.~\pageref*{checkseed}}\\\addlinespace[2.6pt]
+Pivot, $J$ & Coefficient row outside the span of the preceding rows, and the set of pivot indices. & \ref{sharp-word} & \hyperref[nt:pivot]{p.~\pageref*{nt:pivot}}\\\addlinespace[2.6pt]
+$K$ & First index not covered by the pivots, or $T$ if there is none below $T$. & \ref{sharp-word} & \hyperref[nt:stopindex]{p.~\pageref*{nt:stopindex}}\\\addlinespace[2.6pt]
+$R$, $t$, $p$ & Length of a run of sites, the largest number of ones in it, and the probability of a one. & \ref{sharp-word} & \hyperref[lem:cap]{p.~\pageref*{lem:cap}}\\\addlinespace[2.6pt]
+Admissible set & Finite set of integers with at most $t$ elements in every interval of $R$ consecutive sites. & \ref{sharp-word} & \hyperref[nt:admissible]{p.~\pageref*{nt:admissible}}\\\addlinespace[2.6pt]
+$I_j$ & Stationary process of zeros and ones whose ones form admissible sets. & \ref{sharp-word} & \hyperref[nt:indicators]{p.~\pageref*{nt:indicators}}\\\addlinespace[2.6pt]
+$F_a$, $G_a$ & Disjoint finite sets of sites, and arbitrary subsets of them. & \ref{sharp-word} & \hyperref[nt:disjointsets]{p.~\pageref*{nt:disjointsets}}\\\addlinespace[2.6pt]
+$F$, $V$, $Z_F(V)$ & Sites with ones, sites with zeros, and the alternating sum over admissible extensions. & \ref{sharp-word} & \hyperref[nt:alternating]{p.~\pageref*{nt:alternating}}\\\addlinespace[2.6pt]
+$W'$ & Sites of $V$ at distance at least $R$ from $v$. & \ref{sharp-word} & \hyperref[nt:farsites]{p.~\pageref*{nt:farsites}}\\\addlinespace[2.6pt]
+$c_A$, $\beta$ & Number of seed lengths in a block, and the largest fraction of bad chunks in a run. & \ref{sharp-word} & \hyperref[nt:blockconst]{p.~\pageref*{nt:blockconst}}\\\addlinespace[2.6pt]
+$Y_0$, $B_i$ & Initial law of fair bits, and the bound on the information per site at stage $i$. & \ref{sharp-word} & \hyperref[nt:stagestart]{p.~\pageref*{nt:stagestart}}\\\addlinespace[2.6pt]
+$\delta$, $\varepsilon$, $W$ & Slack, tolerance and scale parameter of stage $i$. & \ref{sharp-word} & \hyperref[nt:stagestart]{p.~\pageref*{nt:stagestart}}\\\addlinespace[2.6pt]
+$C$ & Large power of two fixed once for all stages. & \ref{sharp-word} & \hyperref[nt:bigpower]{p.~\pageref*{nt:bigpower}}\\\addlinespace[2.6pt]
+$N_i$, $k$ & Dependence range after stage $i$, and the range $N_{i-1}$ before it. & \ref{sharp-word} & \hyperref[nt:stagesizes]{p.~\pageref*{nt:stagesizes}}\\\addlinespace[2.6pt]
+$L$, $u$, $s$ & Starts tested per chunk, chunk length, and distance between chunk starts at stage $i$. & \ref{sharp-word} & \hyperref[nt:stagesizes]{p.~\pageref*{nt:stagesizes}}\\\addlinespace[2.6pt]
+$S$, $n$, $D$ & Chunks per cell, least length of a cell, and seeds used per cell. & \ref{sharp-word} & \hyperref[nt:stagesizes]{p.~\pageref*{nt:stagesizes}}\\\addlinespace[2.6pt]
+$R$, $t$, $b$ & Length of a run of chunks, most bad chunks in a run, and bits needed to name a chunk word. & \ref{sharp-word} & \hyperref[nt:stagesizes]{p.~\pageref*{nt:stagesizes}}\\\addlinespace[2.6pt]
+$R_0$, $a$ & Marker scale, and the length of an interval between markers. & \ref{sharp-word} & \hyperref[nt:markerscale]{p.~\pageref*{nt:markerscale}}\\\addlinespace[2.6pt]
+Cell & Piece of a marker interval that holds $S$ chunks. & \ref{sharp-word} & \hyperref[nt:markerscale]{p.~\pageref*{nt:markerscale}}\\\addlinespace[2.6pt]
+$n_+$ & Upper bound for the length of a cell. & \ref{sharp-word} & \hyperref[nt:celllength]{p.~\pageref*{nt:celllength}}\\\addlinespace[2.6pt]
+$p$ & Old probability that a chunk is bad at stage $i$. & \ref{sharp-word} & \hyperref[nt:badprob]{p.~\pageref*{nt:badprob}}\\\addlinespace[2.6pt]
+$m$, $z$ & Number of independent variables in an average, and the argument of the moment generating function. & \ref{sharp-word} & \hyperref[nt:mgf]{p.~\pageref*{nt:mgf}}\\\addlinespace[2.6pt]
+$a$ & Mass, less than one, of an entry in the pairing argument. & \ref{sharp-word} & \hyperref[nt:mass]{p.~\pageref*{nt:mass}}\\\addlinespace[2.6pt]
+$\mathcal L$ & Replacement law on all the chunks. & \ref{sharp-word} & \hyperref[nt:replacement]{p.~\pageref*{nt:replacement}}\\\addlinespace[2.6pt]
+$G$, $E$ & Test function, and the finite set of sites it depends on. & \ref{sharp-word} & \hyperref[nt:celltest]{p.~\pageref*{nt:celltest}}\\\addlinespace[2.6pt]
+$I(E)$, $V_I$, $Y_I$ & Indices of the chunks within $k$ of $E$, the words on the chunks in $I$, and their old product law. & \ref{sharp-word} & \hyperref[nt:touched]{p.~\pageref*{nt:touched}}\\\addlinespace[2.6pt]
+$Y_i$ & Stationary law produced at stage $i$. & \ref{sharp-word} & \hyperref[nt:stagelaw]{p.~\pageref*{nt:stagelaw}}\\\addlinespace[2.6pt]
+$m$, $d$ & Largest length and smallest gap of the observed windows. & \ref{sharp-word} & \hyperref[nt:windowset]{p.~\pageref*{nt:windowset}}\\\addlinespace[2.6pt]
+$B$, $F$, $v$, $w$ & Number of consecutive cells, their total length, the windows that meet them, and the sites observed inside. & \ref{sharp-word} & \hyperref[nt:span]{p.~\pageref*{nt:span}}\\\addlinespace[2.6pt]
+$\omega_i$ & Allowance for boundary terms in the count of touched chunks. & \ref{sharp-word} & \hyperref[nt:allowance]{p.~\pageref*{nt:allowance}}\\\addlinespace[2.6pt]
+$E_w$ & Current bound for the frequency error of the word $w$. & \ref{sharp-word} & \hyperref[nt:freqerror]{p.~\pageref*{nt:freqerror}}\\\addlinespace[2.6pt]
+$J$ & Number of complete cells in a word being counted. & \ref{sharp-word} & \hyperref[nt:cellrun]{p.~\pageref*{nt:cellrun}}\\\addlinespace[2.6pt]
+$\delta_i$ & Slack $1/(100(i+1)^2)$ with its stage displayed. & \ref{sharp-word} & \hyperref[nt:deltasum]{p.~\pageref*{nt:deltasum}}\\\addlinespace[2.6pt]
+$C_*$ & Constant in the bound for the growth of $\log N_i$. & \ref{sharp-word} & \hyperref[nt:growth]{p.~\pageref*{nt:growth}}\\\addlinespace[2.6pt]
+$A_i$, $w_j$, $v_2(i)$ & Gap coefficient at stage $i$, the $j$th nonempty word, and the number of factors of two in $i$. & \ref{diagonal} & \hyperref[nt:visits]{p.~\pageref*{nt:visits}}\\\addlinespace[2.6pt]
+$\beta_i$ & Contraction factor of the frequency error at stage $i$. & \ref{diagonal} & \hyperref[nt:contraction]{p.~\pageref*{nt:contraction}}\\\addlinespace[2.6pt]
+$M_0$, $M_i$, $a(m)$ & Endpoints of the bands of window lengths, and the coefficient used at length $m$. & \ref{diagonal} & \hyperref[nt:bands]{p.~\pageref*{nt:bands}}\\\addlinespace[2.6pt]
+\multicolumn{4}{@{}l}{\emph{Statistics (Appendix B)}}\\*
+$m_0$ & Window length beyond which the window property is assumed. & \ref{stat} & \hyperref[nt:mzero]{p.~\pageref*{nt:mzero}}\\\addlinespace[2.6pt]
+$\Delta$ & Signed difference of the two sides of the mixing estimate, before absolute values. & \ref{stat} & \hyperref[nt:signeddiff]{p.~\pageref*{nt:signeddiff}}\\\addlinespace[2.6pt]
+$M_i$, $H_i$ & Supremum norm and H\"older seminorm of the $i$th normalized test. & \ref{stat} & \hyperref[nt:normalized]{p.~\pageref*{nt:normalized}}\\\addlinespace[2.6pt]
+$\gamma$, $c$ & Decay rate $\alpha\lambda$ per coordinate, and the claimed mixing rate. & \ref{stat} & \hyperref[nt:decay]{p.~\pageref*{nt:decay}}\\\addlinespace[2.6pt]
+$r$, $u_{i,r}$ & Cylinder radius, and the approximation of the $i$th test at that radius. & \ref{stat} & \hyperref[nt:approximants]{p.~\pageref*{nt:approximants}}\\\addlinespace[2.6pt]
+$C_1$ & Constant in the bound for successive approximations. & \ref{stat} & \hyperref[nt:approximants]{p.~\pageref*{nt:approximants}}\\\addlinespace[2.6pt]
+$R$ & Largest cylinder radius kept in the expansion. & \ref{stat} & \hyperref[nt:cutoff]{p.~\pageref*{nt:cutoff}}\\\addlinespace[2.6pt]
+$m$ & Reduced radius of the other factors. & \ref{stat} & \hyperref[nt:reduced]{p.~\pageref*{nt:reduced}}\\\addlinespace[2.6pt]
+$C_2$ & Constant in the telescoping bound. & \ref{stat} & \hyperref[nt:telescope]{p.~\pageref*{nt:telescope}}\\\addlinespace[2.6pt]
+$a$ & Fraction $A/(2+2A)$ of $L$ that bounds every gap from below. & \ref{stat} & \hyperref[nt:gapfraction]{p.~\pageref*{nt:gapfraction}}\\\addlinespace[2.6pt]
+$K$, $D_\alpha$ & Bound per unit of $L$ on the number of nonconstant factors, and $(\diam M)^\alpha$. & \ref{stat} & \hyperref[nt:remainder]{p.~\pageref*{nt:remainder}}\\\addlinespace[2.6pt]
+$\diam M$ & Diameter of $M$. & \ref{stat} & \hyperref[nt:remainder]{p.~\pageref*{nt:remainder}}\\\addlinespace[2.6pt]
+$v$, $C_3$ & Number of nonconstant factors in a term, and the constant in the bound for all such terms. & \ref{stat} & \hyperref[nt:factors]{p.~\pageref*{nt:factors}}\\\addlinespace[2.6pt]
+$c$ & Any rate below $\lambda$ for Lipschitz tests. & \ref{stat} & \hyperref[nt:chosenrate]{p.~\pageref*{nt:chosenrate}}\\\addlinespace[2.6pt]
+$\delta_0$ & Distance between the images of the two time-zero cylinders. & \ref{stat} & \hyperref[nt:separation]{p.~\pageref*{nt:separation}}\\\addlinespace[2.6pt]
+$L_0$, $\Lip T$ & Bound larger than the Lipschitz constants of $T$ and its inverse, and the Lipschitz constant of a map. & \ref{stat} & \hyperref[nt:lipbound]{p.~\pageref*{nt:lipbound}}\\\addlinespace[2.6pt]
+$L^2_0(\Sigma,X)$ & Square integrable functions on $\Sigma$ of mean zero. & \ref{stat} & \hyperref[spectrum]{p.~\pageref*{spectrum}}\\\addlinespace[2.6pt]
+$x_j$, $\xi_j$ & Bit at site $j$, and its sign $2x_j-1$. & \ref{stat} & \hyperref[nt:signs]{p.~\pageref*{nt:signs}}\\\addlinespace[2.6pt]
+$Y_i$, $p$, $c_p$, $R$ & Observed values of $f$, the order of the cumulant, its decay rate, and the diameter of the set of times. & \ref{stat} & \hyperref[nt:cumulant]{p.~\pageref*{nt:cumulant}}\\\addlinespace[2.6pt]
+$g$ & Largest difference between successive times. & \ref{stat} & \hyperref[nt:bandgap]{p.~\pageref*{nt:bandgap}}\\\addlinespace[2.6pt]
+$B$ & Ratio $16Ap$ between the ends of a band. & \ref{stat} & \hyperref[nt:bandbase]{p.~\pageref*{nt:bandbase}}\\\addlinespace[2.6pt]
+$G$ & Upper end of the band that contains no difference. & \ref{stat} & \hyperref[nt:bandend]{p.~\pageref*{nt:bandend}}\\\addlinespace[2.6pt]
+$s$, $t$ & Two times in the unit interval in the limiting covariance. & \ref{stat} & \hyperref[nt:brownian]{p.~\pageref*{nt:brownian}}\\\addlinespace[2.6pt]
+\multicolumn{4}{@{}l}{\emph{Smooth realization (Appendix C)}}\\*
+$C^{1+\beta}$ & Regularity with $\beta$-H\"older derivative in the cited theorem. & \ref{geometry} & \hyperref[nt:betareg]{p.~\pageref*{nt:betareg}}\\\addlinespace[2.6pt]
+$\lambda_j$, $c_j$, $m$ & Distinct eigenvalues on homology, their even minus odd multiplicities, and the number of eigenvalues. & \ref{geometry} & \hyperref[nt:eigenvalues]{p.~\pageref*{nt:eigenvalues}}\\\addlinespace[2.6pt]
+$a$, $b$, $\gamma_j$ & Exponents $a$ and $-b$ in the plane, and the remaining exponents. & \ref{geometry} & \hyperref[nt:exponents]{p.~\pageref*{nt:exponents}}\\\addlinespace[2.6pt]
+$P_s$, $P$, $\id$ & Planar isotopy, its final map, and the identity. & \ref{geometry} & \hyperref[planar]{p.~\pageref*{planar}}\\\addlinespace[2.6pt]
+$\pi_0$ & Embedding of $\Sigma$ in the plane. & \ref{geometry} & \hyperref[planar]{p.~\pageref*{planar}}\\\addlinespace[2.6pt]
+$DP$ & Derivative of the map $P$. & \ref{geometry} & \hyperref[planar]{p.~\pageref*{planar}}\\\addlinespace[2.6pt]
+$\operatorname{diag}$ & Diagonal matrix with the listed entries. & \ref{geometry} & \hyperref[planar]{p.~\pageref*{planar}}\\\addlinespace[2.6pt]
+$B$, $m$, $\Vert B^m\Vert_\infty$ & Adjacency matrix of the graph of words, the word length, and the largest row sum of the matrix power. & \ref{geometry} & \hyperref[nt:graph]{p.~\pageref*{nt:graph}}\\\addlinespace[2.6pt]
+$W$, $J$ & Positive vectors with $BW<e^aW$ and $B^\top J<e^bJ$. & \ref{geometry} & \hyperref[nt:widths]{p.~\pageref*{nt:widths}}\\\addlinespace[2.6pt]
+$\mathbf1$, $B^\top$ & Vector with all entries one, and the transposed matrix. & \ref{geometry} & \hyperref[nt:widths]{p.~\pageref*{nt:widths}}\\\addlinespace[2.6pt]
+$W_v$, $J_v$ & Width and height of the rectangle at vertex $v$. & \ref{geometry} & \hyperref[nt:rectangles]{p.~\pageref*{nt:rectangles}}\\\addlinespace[2.6pt]
+$v$, $w$ & First and last vertex of an edge. & \ref{geometry} & \hyperref[nt:rectangles]{p.~\pageref*{nt:rectangles}}\\\addlinespace[2.6pt]
+$S$, $K$ & Closed disk of dimension $d-1$, and the embedded copy of $\Sigma$ in it. & \ref{geometry} & \hyperref[extra]{p.~\pageref*{extra}}\\\addlinespace[2.6pt]
+$(z,y)$, $\theta(y)$ & Planar and transverse coordinates, and a cutoff function. & \ref{geometry} & \hyperref[nt:transverse]{p.~\pageref*{nt:transverse}}\\\addlinespace[2.6pt]
+$\phi_t$, $Z$, $\mathcal A$ & Ambient flow, its generating field, and the finite family of limiting orbits. & \ref{geometry} & \hyperref[nt:ambientflow]{p.~\pageref*{nt:ambientflow}}\\\addlinespace[2.6pt]
+$S$ & Transverse disk that no orbit of the flow meets twice. & \ref{geometry} & \hyperref[section]{p.~\pageref*{section}}\\\addlinespace[2.6pt]
+$W$, $j$, $\delta$ & Closed coordinate ball, a time after which orbits avoid its interior, and a time before which the flow box excludes returns. & \ref{geometry} & \hyperref[nt:avoidance]{p.~\pageref*{nt:avoidance}}\\\addlinespace[2.6pt]
+$\operatorname{int}W$ & Interior of a set. & \ref{geometry} & \hyperref[nt:avoidance]{p.~\pageref*{nt:avoidance}}\\\addlinespace[2.6pt]
+$(u,t)$ & Point of the disk and flow time, used as coordinates near the disk. & \ref{geometry} & \hyperref[nt:slab]{p.~\pageref*{nt:slab}}\\\addlinespace[2.6pt]
+$D_*$ & Inserted set $K\times\{0\}$. & \ref{geometry} & \hyperref[nt:inserted]{p.~\pageref*{nt:inserted}}\\\addlinespace[2.6pt]
+$\rho$ & Speed of the flow after the change, zero exactly on $D_*$. & \ref{geometry} & \hyperref[nt:speed]{p.~\pageref*{nt:speed}}\\\addlinespace[2.6pt]
+$C^j$ & Continuous derivatives up to order $j$. The $C^j$ norm is a bound for all of them. & \ref{geometry} & \hyperref[nt:speed]{p.~\pageref*{nt:speed}}\\\addlinespace[2.6pt]
+$\tau$ & Time for which the flow is run. & \ref{geometry} & \hyperref[nt:flowtime]{p.~\pageref*{nt:flowtime}}\\\addlinespace[2.6pt]
+$V$, $B$, $\zeta(t)$ & Map given by the slowed flow, the horizontal map, and a cutoff in the height. & \ref{geometry} & \hyperref[nt:vertical]{p.~\pageref*{nt:vertical}}\\\addlinespace[2.6pt]
+$N$, $Y$, $p$ & Closed manifold, vector field on it, and the only zero of the field. & \ref{app:two} & \hyperref[lem:arc]{p.~\pageref*{lem:arc}}\\\addlinespace[2.6pt]
+$\R/\Z$, $\pi$, $\partial_x$ & Circle of length one, the number pi, and the unit coordinate field. & \ref{app:two} & \hyperref[nt:circlefield]{p.~\pageref*{nt:circlefield}}\\\addlinespace[2.6pt]
+$A$, $c$, $e_1$ & Short segment, its half length, and the first coordinate direction. & \ref{app:two} & \hyperref[nt:segment]{p.~\pageref*{nt:segment}}\\\addlinespace[2.6pt]
+$f$ & Morse function with all its critical points on $A$. & \ref{app:two} & \hyperref[nt:morse]{p.~\pageref*{nt:morse}}\\\addlinespace[2.6pt]
+$F$, $\ell(r)$, $\beta(r)$ & Diffeomorphism that opens the puncture to the segment, its stretched radius, and a cutoff. & \ref{app:two} & \hyperref[nt:puncture]{p.~\pageref*{nt:puncture}}\\\addlinespace[2.6pt]
+$h$, $\eta_j$, $b_j$ & Function that increases along the flow, a partition of unity, and small positive weights. & \ref{app:two} & \hyperref[nt:flatfield]{p.~\pageref*{nt:flatfield}}\\\addlinespace[2.6pt]
+$\nabla h$ & Gradient of $h$ for a Riemannian metric. & \ref{app:two} & \hyperref[nt:flatfield]{p.~\pageref*{nt:flatfield}}\\\addlinespace[2.6pt]
+$\pi:M\to N$ & Projection of a smooth circle bundle. & \ref{app:two} & \hyperref[nt:bundle]{p.~\pageref*{nt:bundle}}\\\addlinespace[2.6pt]
+$U$, $\theta$ & Neighborhood of $p$ in the base, and the fiber coordinate. & \ref{app:two} & \hyperref[nt:chart]{p.~\pageref*{nt:chart}}\\\addlinespace[2.6pt]
+$\chi_0$ & Cutoff for the field along the fibers. & \ref{app:two} & \hyperref[nt:fiberfield]{p.~\pageref*{nt:fiberfield}}\\\addlinespace[2.6pt]
+$\mathbb{CP}^1$ & Complex projective line, the base of the Hopf bundle. & \ref{app:two} & \hyperref[nt:hopf]{p.~\pageref*{nt:hopf}}\\\addlinespace[2.6pt]
+$J_T$, $m$ & Absolute Jacobian of $T$, and normalized Riemannian volume. & \ref{app:two} & \hyperref[nt:jacobian]{p.~\pageref*{nt:jacobian}}\\\addlinespace[2.6pt]
+$L(p,q)$ & Three-dimensional lens space. & \ref{app:lens} & \hyperref[prop:lens]{p.~\pageref*{prop:lens}}\\\addlinespace[2.6pt]
+$z_1$, $z_2$ & Complex coordinates on the unit sphere. & \ref{app:lens} & \hyperref[nt:quotient]{p.~\pageref*{nt:quotient}}\\\addlinespace[2.6pt]
+$\xi$, $\gcd(p,q)$ & Root of unity $e^{2\pi i/p}$ that defines the quotient, and the greatest common divisor. & \ref{app:lens} & \hyperref[nt:quotient]{p.~\pageref*{nt:quotient}}\\\addlinespace[2.6pt]
+$H$ & Height $\vert z_1\vert^2$ on the lens space. & \ref{app:lens} & \hyperref[nt:lensheight]{p.~\pageref*{nt:lensheight}}\\\addlinespace[2.6pt]
+$B$, $V$, $\rho$ & Horizontal map, time-one map of $\rho\nabla H$, and a speed that vanishes exactly on $D_*$. & \ref{app:lens} & \hyperref[nt:lensmaps]{p.~\pageref*{nt:lensmaps}}\\\addlinespace[2.6pt]
+$R$, $\theta$, $\psi$ & Rotation near the extreme circles, its irrational angle, and a cutoff in the height. & \ref{app:lens} & \hyperref[nt:rotation]{p.~\pageref*{nt:rotation}}\\\addlinespace[2.6pt]
+$s$ & Regular level that chains cannot cross downward. & \ref{app:lens} & \hyperref[nt:barrier]{p.~\pageref*{nt:barrier}}\\\addlinespace[2.6pt]
+$\lambda$, $c_0$, $c_1$, $P(x)$ & Contraction ratio, two digits, and the coding of one-sided sequences by points of the line. & \ref{app:surface} & \hyperref[nt:onesided]{p.~\pageref*{nt:onesided}}\\\addlinespace[2.6pt]
+$K$, $G$ & Image of $P$, and a smooth map of the line that acts on it as the shift. & \ref{app:surface} & \hyperref[nt:intervalmap]{p.~\pageref*{nt:intervalmap}}\\\addlinespace[2.6pt]
+$G_s$ & Straight-line homotopy from the identity to $G$. & \ref{app:surface} & \hyperref[nt:homotopy]{p.~\pageref*{nt:homotopy}}\\\addlinespace[2.6pt]
+$I_i$, $J_j$ & Disjoint arcs of the circle in alternating order. & \ref{app:surface} & \hyperref[nt:arcs]{p.~\pageref*{nt:arcs}}\\\addlinespace[2.6pt]
+$n$, $k$ & A common mixing time for the arcs, and the number of vertices in a path. & \ref{app:surface} & \hyperref[nt:arcs]{p.~\pageref*{nt:arcs}}\\\addlinespace[2.6pt]
+\multicolumn{4}{@{}l}{\emph{Orbit probabilities (Appendix D)}}\\*
+$E^u$, $E^c$, $b$ & Sum of the positive spaces, sum of the nonpositive spaces, and the smallest positive exponent. & \ref{sec:plaque} & \hyperref[nt:splitting]{p.~\pageref*{nt:splitting}}\\\addlinespace[2.6pt]
+$W^u$, $d^u$ & Unstable manifolds and the distance inside them. & \ref{sec:plaque} & \hyperref[nt:unstable]{p.~\pageref*{nt:unstable}}\\\addlinespace[2.6pt]
+$\xi$, $\xi_m$ & Partition subordinate to the unstable manifolds, and its refinement $F^{-m}\xi$. & \ref{sec:plaque} & \hyperref[nt:partition]{p.~\pageref*{nt:partition}}\\\addlinespace[2.6pt]
+$\nu_y$, $\xi(y)$ & Conditional probability on the atom of $y$, and that atom. & \ref{sec:plaque} & \hyperref[nt:conditional]{p.~\pageref*{nt:conditional}}\\\addlinespace[2.6pt]
+$H_\mu(\xi_1\mid\xi)$ & Conditional entropy of the refined partition. & \ref{sec:plaque} & \hyperref[nt:conddim]{p.~\pageref*{nt:conddim}}\\\addlinespace[2.6pt]
+$a$, $B^u(y,r)$ & Dimension of the conditional probabilities, and the ball for the distance $d^u$. & \ref{sec:plaque} & \hyperref[nt:conddim]{p.~\pageref*{nt:conddim}}\\\addlinespace[2.6pt]
+$C_y$, $\rho_y$ & Constant and radius for backward contraction at $y$. & \ref{sec:plaque} & \hyperref[nt:backward]{p.~\pageref*{nt:backward}}\\\addlinespace[2.6pt]
+$\delta$, $t_*$ & Allowed error in an exponent, and a radius that works on a set of large measure. & \ref{sec:plaque} & \hyperref[nt:tstar]{p.~\pageref*{nt:tstar}}\\\addlinespace[2.6pt]
+$E$, $t_0$ & Set of points with uniform estimates, and the scale below which they hold. & \ref{sec:plaque} & \hyperref[nt:regularset]{p.~\pageref*{nt:regularset}}\\\addlinespace[2.6pt]
+$t$, $k$ & Graph radius and number of backward steps used to choose the regular set. & \ref{sec:plaque} & \hyperref[nt:graphradius]{p.~\pageref*{nt:graphradius}}\\\addlinespace[2.6pt]
+$A_0$, $t_1$ & Subset of $E$ where $E$ has density at least one half, and the scale below which this holds. & \ref{sec:plaque} & \hyperref[nt:densityset]{p.~\pageref*{nt:densityset}}\\\addlinespace[2.6pt]
+$\vert\cdot\vert$, $P$ & Riemannian norm, and the exponent $1/\gamma$. & \ref{sec:compare} & \hyperref[nt:riemannnorm]{p.~\pageref*{nt:riemannnorm}}\\\addlinespace[2.6pt]
+$\epsilon$ & Small tolerance in the growth rates. & \ref{sec:compare} & \hyperref[nt:tolerance]{p.~\pageref*{nt:tolerance}}\\\addlinespace[2.6pt]
+$v_\lambda$ & Component of a tangent vector in the space with exponent $\lambda$. & \ref{sec:compare} & \hyperref[nt:adapted]{p.~\pageref*{nt:adapted}}\\\addlinespace[2.6pt]
+$\Vert v\Vert_x$, $K(x)$ & Adapted norm at $x$, and its largest ratio to the Riemannian norm. & \ref{sec:compare} & \hyperref[nt:adapted]{p.~\pageref*{nt:adapted}}\\\addlinespace[2.6pt]
+$D_xF^k$ & Derivative of $F^k$ at $x$. & \ref{sec:compare} & \hyperref[nt:adapted]{p.~\pageref*{nt:adapted}}\\\addlinespace[2.6pt]
+$x_i$, $K_i$, $A_i$, $v_i$ & Orbit point, its value of $K$, the derivative there, and the displacement in exponential coordinates. & \ref{sec:compare} & \hyperref[nt:orbitcoords]{p.~\pageref*{nt:orbitcoords}}\\\addlinespace[2.6pt]
+$\exp_{x_i}^{-1}$ & Inverse of the Riemannian exponential map at $x_i$. & \ref{sec:compare} & \hyperref[nt:orbitcoords]{p.~\pageref*{nt:orbitcoords}}\\\addlinespace[2.6pt]
+$R_i$ & Nonlinear remainder of the map in exponential coordinates. & \ref{sec:compare} & \hyperref[eq:remainder]{p.~\pageref*{eq:remainder}}\\\addlinespace[2.6pt]
+$\zeta$, $c$ & Small factor in the bound for the remainder, and the constant that sets the range of the bound. & \ref{sec:compare} & \hyperref[nt:contractionerror]{p.~\pageref*{nt:contractionerror}}\\\addlinespace[2.6pt]
+$r$, $m$, $N$ & Radius $e^{-sn}$, number of extra steps, and extended length $n+m$. & \ref{sec:compare} & \hyperref[eq:long]{p.~\pageref*{eq:long}}\\\addlinespace[2.6pt]
+$K_*$ & Bound for $K(x)$ on the set $E$. & \ref{sec:compare} & \hyperref[nt:kbound]{p.~\pageref*{nt:kbound}}\\\addlinespace[2.6pt]
+$\pi_x^u$ & Projection to the positive spaces along $E^c$. & \ref{sec:compare} & \hyperref[nt:projection]{p.~\pageref*{nt:projection}}\\\addlinespace[2.6pt]
+$\omega$, $\sigma$ & Precision of a description, and the growth allowed for $K$ along the orbit. & \ref{sec:compare} & \hyperref[le:compare]{p.~\pageref*{le:compare}}\\\addlinespace[2.6pt]
+$f_i$, $g_i$ & Adapted norms of the positive and nonpositive components of $v_i$. & \ref{sec:compare} & \hyperref[nt:components]{p.~\pageref*{nt:components}}\\\addlinespace[2.6pt]
+$\vartheta$ & Width of the cone around the positive spaces. & \ref{sec:compare} & \hyperref[nt:cone]{p.~\pageref*{nt:cone}}\\\addlinespace[2.6pt]
+$\theta$, $p_n$, $q_n$ & Fraction of time before the observation, and the past and future lengths. & \ref{sec:regular} & \hyperref[nt:timefraction]{p.~\pageref*{nt:timefraction}}\\\addlinespace[2.6pt]
+$S_n$ & Set of starting points covered by the descriptions. & \ref{sec:regular} & \hyperref[nt:startsets]{p.~\pageref*{nt:startsets}}\\\addlinespace[2.6pt]
+$\rho$ & Exponential precision in the cited entropy limit. & \ref{sec:regular} & \hyperref[nt:neutral]{p.~\pageref*{nt:neutral}}\\\addlinespace[2.6pt]
+$\tau$, $\Lambda_*$ & Largest gap between visits to $E$ as a fraction of $n$, and a common Lipschitz bound for $F$ and its inverse. & \ref{sec:regular} & \hyperref[nt:returngaps]{p.~\pageref*{nt:returngaps}}\\\addlinespace[2.6pt]
+$R$, $V_s$ & Enlarged radius $e^{3\epsilon n}r$, and the coefficient of the error. & \ref{sec:inc} & \hyperref[nt:enlarged]{p.~\pageref*{nt:enlarged}}\\\addlinespace[2.6pt]
+$T_n$ & Images of the starting points after $n$ steps. & \ref{sec:inc} & \hyperref[nt:endpoints]{p.~\pageref*{nt:endpoints}}\\\addlinespace[2.6pt]
+$S'_n$ & Starting points left after the exceptions are removed. & \ref{sec:inc} & \hyperref[nt:retained]{p.~\pageref*{nt:retained}}\\\addlinespace[2.6pt]
+$x'$, $C_0$ & Point chosen in the same piece as $x$, and the constant bounding its distance from $x$. & \ref{sec:inc} & \hyperref[nt:representative]{p.~\pageref*{nt:representative}}\\\addlinespace[2.6pt]
+$\mathcal X$ & Set of starting points that is $R$-separated in $d_n$. & \ref{sec:inc} & \hyperref[le:union]{p.~\pageref*{le:union}}\\\addlinespace[2.6pt]
+$v$, $u$ & Displacement between representatives, and the chord between nearby points, in coordinates at $x'$. & \ref{sec:inc} & \hyperref[nt:chords]{p.~\pageref*{nt:chords}}\\\addlinespace[2.6pt]
+$p$, $q$ & Points of $E$ on one atom, in the balls about $x$ and $w$. & \ref{sec:inc} & \hyperref[nt:chordpoints]{p.~\pageref*{nt:chordpoints}}\\\addlinespace[2.6pt]
+$U$, $p$, $q$ & Starting points whose orbits stay within $2r$ of the orbit of $x$, and two of them on one atom. & \ref{app:mass} & \hyperref[nt:pathset]{p.~\pageref*{nt:pathset}}\\\addlinespace[2.6pt]
+$l$, $\Vert v\Vert'$ & Length of a block of steps, and the largest norm of $v$ along the block. & \ref{app:mass} & \hyperref[nt:blocknorm]{p.~\pageref*{nt:blocknorm}}\\\addlinespace[2.6pt]
+$C_d$ & Covering constant that depends only on the dimension. & \ref{app:mass} & \hyperref[nt:coverconst]{p.~\pageref*{nt:coverconst}}\\\addlinespace[2.6pt]
+$x_n$, $u$, $v$ & Points distributed by $\mu$, and two slopes for the radii. & \ref{sec:freq} & \hyperref[le:scaling]{p.~\pageref*{le:scaling}}\\\addlinespace[2.6pt]
+$t$, $T$ & Two small radii with $t\le T$. & \ref{sec:freq} & \hyperref[nt:tworadii]{p.~\pageref*{nt:tworadii}}\\\addlinespace[2.6pt]
+$s_-$, $s_+$ & Slopes just below and just above $s$. & \ref{sec:freq} & \hyperref[nt:slopes]{p.~\pageref*{nt:slopes}}\\\addlinespace[2.6pt]
+Good time, $j$ & Time $j$ at which the start lies in $A_0$ and the endpoint in $E$. & \ref{sec:freq} & \hyperref[nt:goodtime]{p.~\pageref*{nt:goodtime}}\\\addlinespace[2.6pt]
+$k$, $l$ & Good times just before and just after $n$. & \ref{sec:freq} & \hyperref[nt:goodtime]{p.~\pageref*{nt:goodtime}}\\\addlinespace[2.6pt]
+$J_\theta$, $A_0^c$ & Bound for the repetitions of a time index, and the complement of $A_0$. & \ref{sec:freq} & \hyperref[nt:repetition]{p.~\pageref*{nt:repetition}}\\\addlinespace[2.6pt]
+$M_j(t)$ & Mass of the orbit ball of radius $t$ from time $-p_j$ to time $q_j$. & \ref{sec:freq} & \hyperref[nt:orbitmass]{p.~\pageref*{nt:orbitmass}}\\\addlinespace[2.6pt]
+\multicolumn{4}{@{}l}{\emph{Entropy, dimension and flows (Appendix E)}}\\*
+$D$ & Upper local dimension for the full sequence of times, lower local dimension for a subsequence. & \ref{sec:implication} & \hyperref[nt:chosendim]{p.~\pageref*{nt:chosendim}}\\\addlinespace[2.6pt]
+$s$, $\eta$ & Precision and margin chosen to reach a contradiction. & \ref{sec:implication} & \hyperref[nt:contradiction]{p.~\pageref*{nt:contradiction}}\\\addlinespace[2.6pt]
+$a_i$, $w_i$ & Points of a separated net, and tent functions about them. & \ref{sec:implication} & \hyperref[nt:net]{p.~\pageref*{nt:net}}\\\addlinespace[2.6pt]
+$(\cdot)_+$ & Positive part, the larger of a number and zero. & \ref{sec:implication} & \hyperref[nt:net]{p.~\pageref*{nt:net}}\\\addlinespace[2.6pt]
+$Q_i$, $p_i$, $c$ & Partition of unity made from the tents, its integrals, and a lower bound for $Q_i$ near $a_i$. & \ref{sec:implication} & \hyperref[nt:net]{p.~\pageref*{nt:net}}\\\addlinespace[2.6pt]
+$u_i$ & Coefficients of absolute value at most one. & \ref{sec:implication} & \hyperref[nt:coefficients]{p.~\pageref*{nt:coefficients}}\\\addlinespace[2.6pt]
+$A_{ij}$, $C_1$ & Correlations of the partition functions at times $0$ and $n$, and the constant in their bound. & \ref{sec:implication} & \hyperref[nt:corrmatrix]{p.~\pageref*{nt:corrmatrix}}\\\addlinespace[2.6pt]
+$v_j$, $Y_i$ & Independent random signs of the columns, and the signed row sums. & \ref{sec:implication} & \hyperref[nt:rowsigns]{p.~\pageref*{nt:rowsigns}}\\\addlinespace[2.6pt]
+Kept pair & Pair $(i,j)$ with a light target ball and an orbit ball of large relative mass. & \ref{sec:implication} & \hyperref[nt:kept]{p.~\pageref*{nt:kept}}\\\addlinespace[2.6pt]
+$m_i$, $C_2$ & Number of pairs kept in row $i$, and the constant in the bound for their weighted sum. & \ref{sec:implication} & \hyperref[nt:rowcount]{p.~\pageref*{nt:rowcount}}\\\addlinespace[2.6pt]
+$W_n(x)$ & Total weight of the kept pairs at $x$. & \ref{sec:implication} & \hyperref[nt:weight]{p.~\pageref*{nt:weight}}\\\addlinespace[2.6pt]
+$a$, $j_0$ & Bound for the box dimension, and the index after which the mass bound holds. & \ref{sec:implication} & \hyperref[nt:boxdim]{p.~\pageref*{nt:boxdim}}\\\addlinespace[2.6pt]
+$g$ & Centered real Lipschitz function with positive variance. & \ref{sec:implication} & \hyperref[nt:testfunction]{p.~\pageref*{nt:testfunction}}\\\addlinespace[2.6pt]
+$\Lambda_\mu$ & Lyapunov spectrum of $\mu$. & \ref{sec:implication} & \hyperref[nt:muspectrum]{p.~\pageref*{nt:muspectrum}}\\\addlinespace[2.6pt]
+$E$, $C_\epsilon$ & Compact set of large measure, and the constant in the Lipschitz bound on it. & \ref{sec:implication} & \hyperref[nt:restriction]{p.~\pageref*{nt:restriction}}\\\addlinespace[2.6pt]
+$\xi$ & Growth rate allowed for $K(F^ix)$. & \ref{sec:implication} & \hyperref[nt:growthrate]{p.~\pageref*{nt:growthrate}}\\\addlinespace[2.6pt]
+$f_n$ & Extension to $M$ of $g\circ F^n$ restricted to $E$. & \ref{sec:implication} & \hyperref[nt:extension]{p.~\pageref*{nt:extension}}\\\addlinespace[2.6pt]
+$E^c$ & Complement of the set $E$. & \ref{sec:implication} & \hyperref[nt:extension]{p.~\pageref*{nt:extension}}\\\addlinespace[2.6pt]
+$a_-$, $a_+$, $\sigma$ & Lengths of the past and future segments per unit of $n$, and the precision of the larger orbit ball. & \ref{sec:implication} & \hyperref[nt:flowslopes]{p.~\pageref*{nt:flowslopes}}\\\addlinespace[2.6pt]
+$C_z$, $c_z$ & Constants at $z$ for the mesh of the grid and the number of disjoint images. & \ref{sec:implication} & \hyperref[nt:translates]{p.~\pageref*{nt:translates}}\\\addlinespace[2.6pt]
+\end{longtable}
+\endgroup
+\end{document}
